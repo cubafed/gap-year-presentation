@@ -1,12 +1,12 @@
 # Gap-Year Placements — Short & Ultra-Easy Speaker Scripts (Unit 4: Careers)
 
 > **Editable Metadata** (sync with `PRESENTATION_CONFIG` in both HTML files):
-> - **Institution / Faculty:** `[Faculty of Business & Economics]`
-> - **Group:** `[Group B-201]`
+> - **Institution / Faculty:** Faculty of International Economic Relations
+> - **Group:** Group MEO26-4
 > - **Course / Rubric:** Unit 4. Careers — Gap-Year Placement (*The Business 2.0*, p. 59)
-> - **Speaker 1:** `[Student 1 Full Name]` — Introduction & Tokyo (CRCC Asia)
-> - **Speaker 2:** `[Student 2 Full Name]` — Cape Town (Projects Abroad)
-> - **Speaker 3:** `[Student 3 Full Name]` — Barcelona (The Intern Group) & Conclusion
+> - **Speaker 1:** David — Introduction & Tokyo (CRCC Asia)
+> - **Speaker 2:** Vladislav — Cape Town (Projects Abroad)
+> - **Speaker 3:** Zakhar — Barcelona (The Intern Group) & Conclusion
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## Speaker 1 — `[Student 1 Full Name]`
+## Speaker 1 — David
 **Role:** Introduction & Tokyo (CRCC Asia — Corporate & Finance Internship)  
 **Target Time:** ~1:35 | **Active Unit 4 Vocab:** 13 distinct items (min. 10 required)
 
@@ -53,7 +53,7 @@ This job will **enhance your CV** for banking careers. I recommend Tokyo to stud
 
 ---
 
-## Speaker 2 — `[Student 2 Full Name]`
+## Speaker 2 — Vladislav
 **Role:** Cape Town (Projects Abroad — Micro-Finance & Social Business Placement)  
 **Target Time:** ~1:32 | **Active Unit 4 Vocab:** 14 distinct items (min. 10 required)
 
@@ -84,7 +84,7 @@ When you **apply for a placement** like this, you **gain experience** and learn 
 
 ---
 
-## Speaker 3 — `[Student 3 Full Name]`
+## Speaker 3 — Zakhar
 **Role:** Barcelona (The Intern Group — Startup & Digital Growth Placement) & Conclusion  
 **Target Time:** ~1:40 | **Active Unit 4 Vocab:** 17 distinct items (min. 10 required)
 
