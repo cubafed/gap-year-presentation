@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gap-Year Placements — Print-Ready Speaker Scripts (A4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #EEF1F6;
+    --paper: #FFFFFF;
+    --ink: #161A24;
+    --muted: #4E586E;
+    --border: #D5DCE8;
+    --toolbar-bg: #0D1322;
+    --toolbar-ink: #F4F7FF;
+    --accent-tokyo: #D81B52;
+    --accent-tokyo-soft: #FFF0F4;
+    --accent-capetown: #B84422;
+    --accent-capetown-soft: #FDF3EC;
+    --accent-barcelona: #0E6BA8;
+    --accent-barcelona-soft: #EEF6FC;
+    --cue-bg: #F1F5FB;
+    --cue-ink: #27406B;
+    --cue-border: #C4D2E8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Non-printing Toolbar ── */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    color: var(--toolbar-ink);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 6px 22px rgba(6, 9, 19, 0.28);
+  }
+  .toolbar-inner {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tb-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tb-title {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .tb-meta {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 10.5px;
+    color: #9FB0CC;
+  }
+  .tb-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tb-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.08);
+    color: #F4F7FF;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+  }
+  .tb-btn:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.34);
+  }
+  .tb-btn:active { transform: translateY(1px); }
+  .tb-btn.primary {
+    background: #5B6CFF;
+    border-color: #7785FF;
+    color: #FFFFFF;
+  }
+  .tb-btn.primary:hover { background: #4C5EF5; }
+  .tb-btn.active {
+    background: #1B365D;
+    border-color: #4F8CF5;
+    color: #DCE9FF;
+  }
+  .tb-sep {
+    width: 1px;
+    height: 22px;
+    background: rgba(255,255,255,0.15);
+    margin: 0 2px;
+  }
+  .tb-jump {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  /* ── Sheet Stack (Screen Preview) ── */
+  .sheets {
+    padding: 20px 14px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .script-page {
+    --accent: var(--accent-tokyo);
+    --accent-soft: var(--accent-tokyo-soft);
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 12mm 14mm 11mm;
+    box-shadow: 0 12px 36px rgba(10, 16, 30, 0.14);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .script-page.capetown {
+    --accent: var(--accent-capetown);
+    --accent-soft: var(--accent-capetown-soft);
+  }
+  .script-page.barcelona {
+    --accent: var(--accent-barcelona);
+    --accent-soft: var(--accent-barcelona-soft);
+  }
+
+  .page-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4.5mm;
+    background: var(--accent);
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .speaker-eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 8.5pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .speaker-name {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 16.5pt;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .speaker-role {
+    font-size: 9.2pt;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 500;
+  }
+  .header-meta {
+    text-align: right;
+    font-size: 8.4pt;
+    line-height: 1.38;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .header-meta strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .meta-pill {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 7.8pt;
+    font-weight: 600;
+  }
+
+  /* ── Main Speech Body ── */
+  .page-body {
+    flex: 1 1 auto;
+    font-size: 10.6pt;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .section-block {
+    margin-bottom: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .section-block:last-child { margin-bottom: 0; }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 9px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 6px;
+  }
+  .section-heading h2 {
+    font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .section-heading .sec-tag {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .speech-para {
+    margin-bottom: 7.5px;
+    text-align: left;
+    orphans: 3;
+    widows: 3;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .speech-para:last-child { margin-bottom: 0; }
+
+  /* [CLICK] stage cue pills */
+  .cue {
+    display: inline-block;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 7.6pt;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 1.5px 6px;
+    margin-bottom: 2.5px;
+    border-radius: 4px;
+    background: var(--cue-bg);
+    color: var(--cue-ink);
+    border: 1px solid var(--cue-border);
+    vertical-align: middle;
+  }
+  .cue-break {
+    display: block;
+    width: fit-content;
+    margin-bottom: 2.5px;
+  }
+  body.hide-cues .cue {
+    display: none !important;
+  }
+
+  /* Active Unit 4 Vocabulary */
+  .speech-para strong {
+    font-weight: 700;
+    color: #0E1320;
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+    border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  body.plain-vocab .speech-para strong {
+    background: none;
+    border-bottom: none;
+    padding: 0;
+  }
+
+  /* ── Page Footer & Vocab Strip ── */
+  .page-footer {
+    margin-top: 9px;
+    padding-top: 7px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    break-inside: avoid;
+  }
+  .vocab-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 4px;
+    align-items: center;
+  }
+  .vocab-strip-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 7.1pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-right: 3px;
+  }
+  .v-chip {
+    font-size: 7.1pt;
+    line-height: 1.25;
+    padding: 1.5px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    background: #F8FAFC;
+    color: #2B3445;
+    font-weight: 500;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 7.5pt;
+    color: var(--muted);
+  }
+  .footer-row strong { color: var(--ink); }
+
+  /* ── Responsive Screen Preview ── */
+  @media screen and (max-width: 820px) {
+    .script-page {
+      width: 100%;
+      min-height: auto;
+      padding: 20px 18px 18px;
+    }
+    .page-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .header-meta { text-align: left; }
+  }
+
+  /* ── Print Layout: Exactly 1 A4 Page per Speaker (3 Pages Total) ── */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      background: #FFFFFF !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    .sheets {
+      padding: 0 !important;
+      gap: 0 !important;
+      display: block !important;
+    }
+    .script-page {
+      width: 210mm !important;
+      height: 296.5mm !important;
+      min-height: 296.5mm !important;
+      max-height: 296.5mm !important;
+      margin: 0 !important;
+      padding: 9.5mm 13mm 8mm !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      overflow: hidden !important;
+    }
+    .script-page:last-of-type {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    .page-header {
+      padding-bottom: 5px !important;
+      margin-bottom: 7px !important;
+    }
+    .section-block {
+      margin-bottom: 6.5px !important;
+    }
+    .section-heading {
+      padding: 2.5px 8px !important;
+      margin-bottom: 4px !important;
+    }
+    .speech-para {
+      margin-bottom: 5px !important;
+    }
+    .page-footer {
+      margin-top: 6px !important;
+      padding-top: 5px !important;
+      gap: 4px !important;
+    }
+    .page-body {
+      font-size: 10.5pt !important;
+      line-height: 1.42 !important;
+    }
+    .speech-para strong {
+      background: #F4F6FA !important;
+      border-bottom: 1.2pt solid #2B3445 !important;
+      color: #000000 !important;
+    }
+    .cue {
+      font-size: 7.3pt !important;
+      background: #F2F5FA !important;
+      border-color: #B8C6DC !important;
+      color: #1F3559 !important;
+    }
+    .v-chip {
+      font-size: 6.9pt !important;
+      padding: 1px 4.5px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Non-printing Presenter Toolbar -->
+  <header class="toolbar" role="toolbar" aria-label="Script controls">
+    <div class="toolbar-inner">
+      <div class="tb-brand">
+        <div class="tb-title" id="tb-title">Gap-Year Placements — Speaker Scripts (A4)</div>
+        <div class="tb-meta" id="tb-meta">Unit 4 · Careers · 3 A4 Pages · 478 words · ~4:35 total</div>
+      </div>
+      <div class="tb-controls">
+        <button class="tb-btn tb-jump" type="button" data-jump="speaker-1" title="Jump to Speaker 1">S1 · TYO</button>
+        <button class="tb-btn tb-jump" type="button" data-jump="speaker-2" title="Jump to Speaker 2">S2 · CPT</button>
+        <button class="tb-btn tb-jump" type="button" data-jump="speaker-3" title="Jump to Speaker 3">S3 · BCN</button>
+        <span class="tb-sep" aria-hidden="true"></span>
+        <button class="tb-btn active" type="button" id="btn-toggle-cues" aria-pressed="true">
+          <span>[CLICK] Cues: ON</span>
+        </button>
+        <button class="tb-btn active" type="button" id="btn-toggle-vocab" aria-pressed="true">
+          <span>Vocab Highlight: ON</span>
+        </button>
+        <button class="tb-btn primary" type="button" id="btn-print">
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheets">
+
+    <!-- ══════════════════ PAGE 1: SPEAKER 1 (TOKYO) ══════════════════ -->
+    <article class="script-page tokyo" id="speaker-1" data-speaker="1">
+      <div class="page-top-bar" aria-hidden="true"></div>
+      <div>
+        <header class="page-header">
+          <div>
+            <div class="speaker-eyebrow">Speaker 1 of 3 · Flight 01 → TYO · Slides 1–5</div>
+            <h1 class="speaker-name" data-cfg="speaker1-name">[Student 1 Full Name]</h1>
+            <div class="speaker-role">Introduction &amp; Tokyo — CRCC Asia Corporate &amp; Finance Internship</div>
+          </div>
+          <div class="header-meta">
+            <div><strong data-cfg="institution">[Faculty of Business &amp; Economics]</strong></div>
+            <div><span data-cfg="group">[Group B-201]</span> · <span data-cfg="term">2026</span></div>
+            <span class="meta-pill">155 words · ~1:30 · 13/20 vocab</span>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>1. Title, Outline &amp; Introduction</h2>
+              <span class="sec-tag">Slides 1–3 · ~0:20</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 1 → 2 → 3 — Intro &amp; Global Map]</span>
+              Hello, everyone. Today we present three gap-year programmes: Tokyo, Cape Town, and Barcelona. A gap year gives you real <strong>work experience</strong> and helps your <strong>career choices</strong> and <strong>career path</strong>.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>2. Tokyo: Destination, Work &amp; Skills</h2>
+              <span class="sec-tag">Slide 4 · ~0:30</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 4, Step 0 — Enter Tokyo (Flight 01 → TYO)]</span>
+              First, Tokyo, Japan. I chose the Finance Internship with CRCC Asia because Tokyo is a top business city.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 4, Step 1 — Activities, Responsibilities &amp; Skills]</span>
+              In this job, I check numbers, use Excel, and write reports. I must <strong>work to strict deadlines</strong>, <strong>manage a busy workload</strong>, and <strong>take responsibility</strong>. You need patience and good computer skills.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>3. Tokyo: Pros, Cons, Solutions &amp; Career</h2>
+              <span class="sec-tag">Slide 5 · ~0:45</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 5, Step 0 — Advantages &amp; Challenges]</span>
+              The benefits are clear: you <strong>gain experience</strong>, <strong>learn new skills</strong>, <strong>build good working relationships</strong>, and <strong>broaden your horizons</strong>. However, hours are long, so it is hard to <strong>cope with pressure</strong>. Also, Japanese is hard, so it takes time to <strong>find your feet</strong>.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 5, Step 1 — Flip Challenges → Solutions]</span>
+              To solve this, plan your day early and take basic Japanese lessons.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 5, Step 2 — Career Prospects, Radar &amp; Recommendation]</span>
+              This job will <strong>enhance your CV</strong> for banking careers. I recommend Tokyo to students who like clear rules. Now, over to Cape Town.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 1">
+          <span class="vocab-strip-label">Unit 4 (13):</span>
+          <span class="v-chip">work experience</span>
+          <span class="v-chip">career choices</span>
+          <span class="v-chip">career path</span>
+          <span class="v-chip">work to strict deadlines</span>
+          <span class="v-chip">manage a busy workload</span>
+          <span class="v-chip">take responsibility</span>
+          <span class="v-chip">gain experience</span>
+          <span class="v-chip">learn new skills</span>
+          <span class="v-chip">build good working relationships</span>
+          <span class="v-chip">broaden your horizons</span>
+          <span class="v-chip">cope with pressure</span>
+          <span class="v-chip">find your feet</span>
+          <span class="v-chip">enhance your CV</span>
+        </div>
+        <div class="footer-row">
+          <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
+          <span>Target cue: <strong>00:00 → 01:35</strong></span>
+          <span>Page <strong>1</strong> of 3</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- ══════════════════ PAGE 2: SPEAKER 2 (CAPE TOWN) ══════════════════ -->
+    <article class="script-page capetown" id="speaker-2" data-speaker="2">
+      <div class="page-top-bar" aria-hidden="true"></div>
+      <div>
+        <header class="page-header">
+          <div>
+            <div class="speaker-eyebrow">Speaker 2 of 3 · Flight 02 → CPT · Slides 6–7</div>
+            <h1 class="speaker-name" data-cfg="speaker2-name">[Student 2 Full Name]</h1>
+            <div class="speaker-role">Cape Town — Projects Abroad Micro-Finance &amp; Social Business Placement</div>
+          </div>
+          <div class="header-meta">
+            <div><strong data-cfg="institution">[Faculty of Business &amp; Economics]</strong></div>
+            <div><span data-cfg="group">[Group B-201]</span> · <span data-cfg="term">2026</span></div>
+            <span class="meta-pill">158 words · ~1:30 · 14/20 vocab</span>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>1. Destination &amp; Programme</h2>
+              <span class="sec-tag">Slide 6, Step 0 · ~0:15</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 6, Step 0 — Enter Cape Town (Flight 02 → CPT)]</span>
+              Thank you. Next is Cape Town, South Africa. I chose the Micro-Finance programme with Projects Abroad because I want to help small local shops.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>2. Work, Responsibilities &amp; Skills</h2>
+              <span class="sec-tag">Slide 6, Step 1 · ~0:22</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 6, Step 1 — Activities, Responsibilities &amp; Skills]</span>
+              In this role, I visit shop owners and help them plan budgets and small loans. I must <strong>take initiative</strong>, <strong>take ownership</strong> of my work, and <strong>possess strong negotiating skills</strong>. You need kindness and good listening.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>3. Pros &amp; Cons</h2>
+              <span class="sec-tag">Slide 7, Step 0 · ~0:25</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 7, Step 0 — Advantages &amp; Challenges]</span>
+              The advantages are great. You get <strong>work experience</strong>, <strong>make a valuable contribution to</strong> local families, <strong>learn new skills</strong>, and <strong>broaden your horizons</strong>. You also <strong>build good working relationships</strong>. However, shops have few tools, and money problems are stressful, so you must <strong>cope with pressure</strong>.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>4. Solutions</h2>
+              <span class="sec-tag">Slide 7, Step 1 · ~0:10</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 7, Step 1 — Flip Challenges → Solutions]</span>
+              To deal with this, use simple offline tables and talk with your team every week.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>5. Career Prospects &amp; Recommendation</h2>
+              <span class="sec-tag">Slide 7, Step 2 · ~0:20</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 7, Step 2 — Career Prospects, Radar &amp; Recommendation]</span>
+              When you <strong>apply for a placement</strong> like this, you <strong>gain experience</strong> and learn your <strong>strengths and weaknesses</strong>. It will <strong>enhance your CV</strong> and bring <strong>job satisfaction</strong> in management or charity work. I recommend Cape Town for meaningful work. Now, Barcelona.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 2">
+          <span class="vocab-strip-label">Unit 4 (14):</span>
+          <span class="v-chip">take initiative</span>
+          <span class="v-chip">take ownership</span>
+          <span class="v-chip">possess strong negotiating skills</span>
+          <span class="v-chip">work experience</span>
+          <span class="v-chip">make a valuable contribution to</span>
+          <span class="v-chip">learn new skills</span>
+          <span class="v-chip">broaden your horizons</span>
+          <span class="v-chip">build good working relationships</span>
+          <span class="v-chip">cope with pressure</span>
+          <span class="v-chip">apply for a placement</span>
+          <span class="v-chip">gain experience</span>
+          <span class="v-chip">strengths and weaknesses</span>
+          <span class="v-chip">enhance your CV</span>
+          <span class="v-chip">job satisfaction</span>
+        </div>
+        <div class="footer-row">
+          <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
+          <span>Target cue: <strong>01:35 → 03:07</strong></span>
+          <span>Page <strong>2</strong> of 3</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- ══════════════════ PAGE 3: SPEAKER 3 (BARCELONA) ══════════════════ -->
+    <article class="script-page barcelona" id="speaker-3" data-speaker="3">
+      <div class="page-top-bar" aria-hidden="true"></div>
+      <div>
+        <header class="page-header">
+          <div>
+            <div class="speaker-eyebrow">Speaker 3 of 3 · Flight 03 → BCN · Slides 8–11</div>
+            <h1 class="speaker-name" data-cfg="speaker3-name">[Student 3 Full Name]</h1>
+            <div class="speaker-role">Barcelona — The Intern Group Startup &amp; Digital Growth + Conclusion</div>
+          </div>
+          <div class="header-meta">
+            <div><strong data-cfg="institution">[Faculty of Business &amp; Economics]</strong></div>
+            <div><span data-cfg="group">[Group B-201]</span> · <span data-cfg="term">2026</span></div>
+            <span class="meta-pill">165 words · ~1:35 · 17/20 vocab</span>
+          </div>
+        </header>
+
+        <div class="page-body">
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>1. Barcelona: Destination, Work &amp; Skills</h2>
+              <span class="sec-tag">Slide 8 · ~0:35</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 8, Step 0 — Enter Barcelona (Flight 03 → BCN)]</span>
+              Thank you. Finally, Barcelona, Spain. I chose the Startup programme with The Intern Group because Barcelona is a top city for young tech companies.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 8, Step 1 — Activities, Responsibilities &amp; Skills]</span>
+              In a startup, I help with online marketing, short presentations, and talking to partners. I must <strong>take initiative</strong>, <strong>take ownership</strong>, <strong>work to strict deadlines</strong>, and <strong>manage a busy workload</strong>. You need energy and creativity.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>2. Barcelona: Pros, Cons, Solutions &amp; Career</h2>
+              <span class="sec-tag">Slide 9 · ~0:45</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 9, Step 0 — Advantages &amp; Challenges]</span>
+              You <strong>gain experience</strong> with founders, <strong>learn new skills</strong>, <strong>build good working relationships</strong>, and <strong>broaden your horizons</strong>. Still, plans change fast, so it is hard to <strong>find your feet</strong>. Small budgets also make you <strong>cope with pressure</strong>.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 9, Step 1 — Flip Challenges → Solutions]</span>
+              To solve this, make a weekly task list and test cheap ideas first.
+            </p>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 9, Step 2 — Career Prospects, Radar &amp; Recommendation]</span>
+              This helps careers in marketing or your own business. You <strong>make a valuable contribution to</strong> a team and <strong>enhance your CV</strong>. I recommend Barcelona for a dynamic <strong>career path</strong>.
+            </p>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>3. Conclusion &amp; References</h2>
+              <span class="sec-tag">Slides 10–11 · ~0:20</span>
+            </div>
+            <p class="speech-para">
+              <span class="cue cue-break">[CLICK: Slide 10 → 11 — Comparison, Conclusion &amp; References]</span>
+              To sum up, before you <strong>apply for a placement</strong>, think about your <strong>career choices</strong>, <strong>strengths and weaknesses</strong>, and <strong>job satisfaction</strong>. Here are our five sources. Thank you! Any questions?
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 3">
+          <span class="vocab-strip-label">Unit 4 (17):</span>
+          <span class="v-chip">take initiative</span>
+          <span class="v-chip">take ownership</span>
+          <span class="v-chip">work to strict deadlines</span>
+          <span class="v-chip">manage a busy workload</span>
+          <span class="v-chip">gain experience</span>
+          <span class="v-chip">learn new skills</span>
+          <span class="v-chip">build good working relationships</span>
+          <span class="v-chip">broaden your horizons</span>
+          <span class="v-chip">find your feet</span>
+          <span class="v-chip">cope with pressure</span>
+          <span class="v-chip">make a valuable contribution to</span>
+          <span class="v-chip">enhance your CV</span>
+          <span class="v-chip">career path</span>
+          <span class="v-chip">apply for a placement</span>
+          <span class="v-chip">career choices</span>
+          <span class="v-chip">strengths and weaknesses</span>
+          <span class="v-chip">job satisfaction</span>
+        </div>
+        <div class="footer-row">
+          <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
+          <span>Target cue: <strong>03:07 → 04:47</strong></span>
+          <span>Page <strong>3</strong> of 3</span>
+        </div>
+      </footer>
+    </article>
+
+  </main>
+
+<script>
+  /* ═══════════════════════════════════════════════════════════
+   *  EDITABLE PRESENTATION CONFIG (shared schema with slides)
+   * ═══════════════════════════════════════════════════════════ */
+  const PRESENTATION_CONFIG = {
+    courseTitle: "Unit 4 · Careers — Gap-Year Placement",
+    institution: "[Faculty of Business & Economics]",
+    group: "[Group B-201]",
+    term: "2026 Academic Year",
+    presentationTitle: "Global Gap-Year Placements",
+    presentationSubtitle: "Three Career Pathways Across Three Continents",
+    totalTimeLimitSeconds: 600,
+    speakers: [
+      { id: 1, name: "[Student 1 Full Name]", role: "Intro & Corporate Finance", city: "Tokyo", code: "TYO", program: "CRCC Asia" },
+      { id: 2, name: "[Student 2 Full Name]", role: "Micro-Finance & Social Business", city: "Cape Town", code: "CPT", program: "Projects Abroad" },
+      { id: 3, name: "[Student 3 Full Name]", role: "Startup Growth & Conclusion", city: "Barcelona", code: "BCN", program: "The Intern Group" }
+    ]
+  };
+
+  (function initScriptsPage() {
+    // Populate metadata placeholders from PRESENTATION_CONFIG
+    const setText = (selector, value) => {
+      document.querySelectorAll(selector).forEach(el => { el.textContent = value; });
+    };
+    setText('[data-cfg="institution"]', PRESENTATION_CONFIG.institution);
+    setText('[data-cfg="group"]', PRESENTATION_CONFIG.group);
+    setText('[data-cfg="term"]', PRESENTATION_CONFIG.term);
+    PRESENTATION_CONFIG.speakers.forEach(s => {
+      setText(`[data-cfg="speaker${s.id}-name"]`, s.name);
+    });
+    document.getElementById('tb-title').textContent = `${PRESENTATION_CONFIG.presentationTitle} — Speaker Scripts (A4)`;
+    document.getElementById('tb-meta').textContent = `${PRESENTATION_CONFIG.courseTitle} · ${PRESENTATION_CONFIG.group} · 3 A4 Pages · 478 words · ~4:35`;
+
+    // Toggle [CLICK] stage cues
+    const btnCues = document.getElementById('btn-toggle-cues');
+    btnCues.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('hide-cues');
+      const on = !hidden;
+      btnCues.classList.toggle('active', on);
+      btnCues.setAttribute('aria-pressed', String(on));
+      btnCues.querySelector('span').textContent = on ? '[CLICK] Cues: ON' : '[CLICK] Cues: OFF';
+    });
+
+    // Toggle vocabulary background highlight (always keeps bold)
+    const btnVocab = document.getElementById('btn-toggle-vocab');
+    btnVocab.addEventListener('click', () => {
+      const plain = document.body.classList.toggle('plain-vocab');
+      const on = !plain;
+      btnVocab.classList.toggle('active', on);
+      btnVocab.setAttribute('aria-pressed', String(on));
+      btnVocab.querySelector('span').textContent = on ? 'Vocab Highlight: ON' : 'Vocab Highlight: OFF';
+    });
+
+    // Print / Save PDF
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    // Jump to speaker page
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-jump'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
