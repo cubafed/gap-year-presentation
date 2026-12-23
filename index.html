@@ -122,10 +122,11 @@
     z-index: 1;
   }
 
-  /* ── Typography & Masks ── */
+  /* ── Typography & Masks (Per-Char 3D Kinetic Perspective) ── */
   .mask {
     overflow: hidden;
     display: block;
+    perspective: 900px;
     padding-right: 0.14em;
     padding-bottom: 0.18em;
     margin-bottom: -0.12em;
@@ -133,6 +134,19 @@
   .mask-in {
     display: block;
     will-change: transform, opacity;
+  }
+  .mask-in[data-split="true"] {
+    white-space: nowrap;
+    transform-style: preserve-3d;
+  }
+  .k-char {
+    display: inline-block;
+    will-change: transform, opacity;
+    transform-origin: 50% 100%;
+    backface-visibility: hidden;
+  }
+  .k-space {
+    width: 0.28em;
   }
 
   .t-mega {
@@ -516,7 +530,7 @@
   .slam-text {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: clamp(30px, 4.5vw, 74px);
+    font-size: clamp(28px, 4.05vw, 68px);
     line-height: 0.96;
     letter-spacing: -0.035em;
     text-transform: uppercase;
@@ -537,7 +551,7 @@
     height: 100%;
   }
   .verdict-grid .t-huge {
-    font-size: clamp(30px, 3.8vw, 64px);
+    font-size: clamp(28px, 3.55vw, 60px);
     line-height: 0.96;
   }
   .verdict-stamp {
@@ -571,18 +585,51 @@
     justify-content: space-between;
     padding-top: 14px;
     border-top: 3px solid var(--col-accent, #E63928);
+    cursor: pointer;
+    transition: opacity 0.34s ease, border-color 0.28s ease;
+    perspective: 850px;
+  }
+  .compare-col.is-dimmed {
+    opacity: 0.50;
   }
   .compare-img-box {
+    position: relative;
     width: 100%;
     height: clamp(128px, 23vh, 224px);
     overflow: hidden;
     margin: clamp(12px, 1.8vh, 20px) 0;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+    transition: box-shadow 0.24s ease;
+  }
+  .compare-img-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(125deg, rgba(255, 64, 52, 0.34) 0%, rgba(255, 255, 255, 0.14) 50%, rgba(46, 107, 255, 0.34) 100%);
+    mix-blend-mode: screen;
+  }
+  .compare-img-box.is-rgb-flash {
+    box-shadow: -4px 0 0 rgba(255, 58, 46, 0.82), 4px 0 0 rgba(56, 132, 255, 0.82);
+  }
+  .compare-img-box.is-rgb-flash::after {
+    animation: rgbFlashBurst 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes rgbFlashBurst {
+    0%   { opacity: 0.92; transform: scale(1.04); }
+    100% { opacity: 0; transform: scale(1); }
   }
   .compare-img-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: filter 0.26s ease;
+  }
+  .compare-img-box.is-rgb-flash img {
+    filter: contrast(1.12) saturate(1.22);
   }
   .compare-word {
     font-family: var(--f-display);
@@ -667,7 +714,7 @@
   #dive-word {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: clamp(54px, 11vw, 176px);
+    font-size: clamp(42px, 7.4vw, 122px);
     line-height: 0.9;
     letter-spacing: -0.045em;
     text-transform: uppercase;
@@ -839,6 +886,85 @@
   .ov-num { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; opacity: 0.7; }
   .ov-name { font-family: var(--f-grotesk); font-weight: 700; font-size: 14px; margin-top: 2px; }
 
+  /* ── MAGNETIC INERTIA CUSTOM CURSOR (Desktop Fine Pointer Only) ── */
+  #cursor-dot,
+  #cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 95;
+    opacity: 0;
+    border-radius: 50%;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform, width, height, background-color, opacity;
+  }
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+  body.has-custom-cursor #cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #FFFFFF;
+    mix-blend-mode: difference;
+    opacity: 1;
+    transition: opacity 0.2s ease, transform 0.04s linear;
+  }
+  body.has-custom-cursor #cursor-ring {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    mix-blend-mode: difference;
+    opacity: 0.92;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                height 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                margin 0.34s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.28s ease,
+                border-color 0.28s ease,
+                opacity 0.22s ease;
+  }
+  #cursor-label {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #FFFFFF;
+    opacity: 0;
+    transform: scale(0.76);
+    white-space: nowrap;
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  body.has-custom-cursor.cursor-photo #cursor-ring {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  body.has-custom-cursor.cursor-fly #cursor-dot {
+    opacity: 0;
+  }
+  body.has-custom-cursor.cursor-fly #cursor-ring {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    mix-blend-mode: normal;
+    background: var(--cursor-fly-bg, #E63928);
+    border-color: transparent;
+    opacity: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  }
+  body.has-custom-cursor.cursor-fly #cursor-label {
+    opacity: 1;
+    transform: scale(1);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
@@ -908,7 +1034,7 @@
 
       <div class="s2-left-stage">
         <div class="outline-list">
-          <div class="outline-row anim-row" data-jump-slide="4" data-city-key="tokyo" style="--row-accent: #E63928;">
+          <div class="outline-row anim-row" data-jump-slide="4" data-city-key="tokyo" data-cursor="fly" data-cursor-color="#E63928" style="--row-accent: #E63928;">
             <div class="outline-num">01</div>
             <div class="outline-main">
               <div class="outline-city">TOKYO</div>
@@ -920,7 +1046,7 @@
             </div>
           </div>
 
-          <div class="outline-row anim-row" data-jump-slide="6" data-city-key="capetown" style="--row-accent: #E88B6A;">
+          <div class="outline-row anim-row" data-jump-slide="6" data-city-key="capetown" data-cursor="fly" data-cursor-color="#C84B28" style="--row-accent: #E88B6A;">
             <div class="outline-num">02</div>
             <div class="outline-main">
               <div class="outline-city">CAPE TOWN</div>
@@ -932,7 +1058,7 @@
             </div>
           </div>
 
-          <div class="outline-row anim-row" data-jump-slide="8" data-city-key="barcelona" style="--row-accent: #4EA8FF;">
+          <div class="outline-row anim-row" data-jump-slide="8" data-city-key="barcelona" data-cursor="fly" data-cursor-color="#1239E8" style="--row-accent: #4EA8FF;">
             <div class="outline-num">03</div>
             <div class="outline-main">
               <div class="outline-city">BARCELONA</div>
@@ -981,8 +1107,8 @@
       </div>
     </div>
 
-    <!-- Step 1: Bold Vermilion Wipe — Career Choices -> Career Path -->
-    <div class="scene" data-scene="1" style="background: #E63928; color: #FFFFFF;">
+    <!-- Step 1: Bold Vermilion Silk Flow — Career Choices -> Career Path -->
+    <div class="scene" data-scene="1" data-transparent="true" data-fallback-bg="#E63928" style="background: transparent; color: #FFFFFF;">
       <div class="pad">
         <div class="t-kicker" style="opacity:0.84;"><span class="mask"><span class="mask-in anim-in">03 — THE GOAL</span></span></div>
         <div class="s3-pillars">
@@ -1054,8 +1180,8 @@
 
   <!-- ══════════════════ SLIDE 5: TOKYO PART B ══════════════════ -->
   <section class="slide" data-slide="5" data-steps="3" data-chrome="light" data-accent="#E63928">
-    <!-- Step 0: Pros vs Cons -->
-    <div class="scene" data-scene="0" style="background: var(--tokyo-dark); color: #FFFFFF;">
+    <!-- Step 0: Pros vs Cons (Obsidian-Crimson Silk Flow) -->
+    <div class="scene" data-scene="0" data-transparent="true" data-fallback-bg="#0C0F14" style="background: transparent; color: #FFFFFF;">
       <div class="pad">
         <div class="t-kicker" style="color:#E63928;"><span class="mask"><span class="mask-in anim-in">TOKYO · BENEFITS VS DIFFICULTIES</span></span></div>
         <div class="duel-grid">
@@ -1081,8 +1207,8 @@
       </div>
     </div>
 
-    <!-- Step 1: BOLD VERMILION COLOR SLAM — Solutions -->
-    <div class="scene" data-scene="1" style="background: var(--tokyo); color: #FFFFFF;">
+    <!-- Step 1: BOLD VERMILION SILK FLOW — Solutions -->
+    <div class="scene" data-scene="1" data-transparent="true" data-fallback-bg="#E63928" style="background: transparent; color: #FFFFFF;">
       <div class="pad">
         <div class="t-kicker" style="opacity:0.84;"><span class="mask"><span class="mask-in anim-in">TOKYO · SOLUTIONS</span></span></div>
         <div class="slam-rows">
@@ -1181,8 +1307,8 @@
 
   <!-- ══════════════════ SLIDE 7: CAPE TOWN PART B ══════════════════ -->
   <section class="slide" data-slide="7" data-steps="3" data-chrome="dark" data-accent="#C84B28">
-    <!-- Step 0: Pros vs Cons (Warm Sand) -->
-    <div class="scene" data-scene="0" style="background: var(--capetown-sand); color: var(--capetown-ink);">
+    <!-- Step 0: Pros vs Cons (Warm Sunlit Sand Silk Flow) -->
+    <div class="scene" data-scene="0" data-transparent="true" data-fallback-bg="#F3E9D8" style="background: transparent; color: var(--capetown-ink);">
       <div class="pad">
         <div class="t-kicker" style="color:var(--capetown);"><span class="mask"><span class="mask-in anim-in">CAPE TOWN · BENEFITS VS DIFFICULTIES</span></span></div>
         <div class="duel-grid">
@@ -1208,8 +1334,8 @@
       </div>
     </div>
 
-    <!-- Step 1: BOLD TERRACOTTA COLOR SLAM — Solutions -->
-    <div class="scene" data-scene="1" data-chrome-override="light" style="background: var(--capetown); color: #FAF3E8;">
+    <!-- Step 1: BOLD TERRACOTTA SILK FLOW — Solutions -->
+    <div class="scene" data-scene="1" data-transparent="true" data-fallback-bg="#C84B28" data-chrome-override="light" style="background: transparent; color: #FAF3E8;">
       <div class="pad">
         <div class="t-kicker" style="opacity:0.84;"><span class="mask"><span class="mask-in anim-in">CAPE TOWN · SOLUTIONS</span></span></div>
         <div class="slam-rows">
@@ -1308,8 +1434,8 @@
 
   <!-- ══════════════════ SLIDE 9: BARCELONA PART B ══════════════════ -->
   <section class="slide" data-slide="9" data-steps="3" data-chrome="light" data-accent="#1239E8">
-    <!-- Step 0: Pros vs Cons (Obsidian + Electric Cobalt) -->
-    <div class="scene" data-scene="0" style="background: var(--tokyo-dark); color: #FFFFFF;">
+    <!-- Step 0: Pros vs Cons (Deep Midnight Klein Silk Flow) -->
+    <div class="scene" data-scene="0" data-transparent="true" data-fallback-bg="#0B0F19" style="background: transparent; color: #FFFFFF;">
       <div class="pad">
         <div class="t-kicker" style="color:#6B8CFF;"><span class="mask"><span class="mask-in anim-in">BARCELONA · BENEFITS VS DIFFICULTIES</span></span></div>
         <div class="duel-grid">
@@ -1334,8 +1460,8 @@
       </div>
     </div>
 
-    <!-- Step 1: BOLD KLEIN COBALT COLOR SLAM — Solutions -->
-    <div class="scene" data-scene="1" style="background: var(--barcelona); color: #FFFFFF;">
+    <!-- Step 1: BOLD KLEIN COBALT SILK FLOW — Solutions -->
+    <div class="scene" data-scene="1" data-transparent="true" data-fallback-bg="#1239E8" style="background: transparent; color: #FFFFFF;">
       <div class="pad">
         <div class="t-kicker" style="opacity:0.84;"><span class="mask"><span class="mask-in anim-in">BARCELONA · SOLUTIONS</span></span></div>
         <div class="slam-rows">
@@ -1392,7 +1518,7 @@
         <div class="t-kicker" style="opacity:0.65;"><span class="mask"><span class="mask-in anim-in">10 — THREE PATHS COMPARED</span></span></div>
 
         <div class="compare-grid">
-          <div class="compare-col anim-col" style="--col-accent: #E63928;">
+          <div class="compare-col anim-col" data-city-key="tokyo" data-jump-slide="4" data-cursor="fly" data-cursor-color="#E63928" style="--col-accent: #E63928;">
             <div>
               <div class="t-kicker" style="color:#E63928;">01 · TOKYO</div>
               <div class="compare-img-box"><img data-img="tokyoCity" alt="Tokyo" /></div>
@@ -1403,7 +1529,7 @@
             </div>
           </div>
 
-          <div class="compare-col anim-col" style="--col-accent: #C84B28;">
+          <div class="compare-col anim-col" data-city-key="capetown" data-jump-slide="6" data-cursor="fly" data-cursor-color="#C84B28" style="--col-accent: #C84B28;">
             <div>
               <div class="t-kicker" style="color:#E88B6A;">02 · CAPE TOWN</div>
               <div class="compare-img-box"><img data-img="capetownCity" alt="Cape Town" /></div>
@@ -1414,7 +1540,7 @@
             </div>
           </div>
 
-          <div class="compare-col anim-col" style="--col-accent: #3B6BFF;">
+          <div class="compare-col anim-col" data-city-key="barcelona" data-jump-slide="8" data-cursor="fly" data-cursor-color="#1239E8" style="--col-accent: #3B6BFF;">
             <div>
               <div class="t-kicker" style="color:#6B8CFF;">03 · BARCELONA</div>
               <div class="compare-img-box"><img data-img="barcelonaCity" alt="Barcelona" /></div>
@@ -1515,6 +1641,10 @@
 
 </main>
 
+<!-- Magnetic Inertia Custom Cursor (Desktop Fine Pointer) -->
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"><span id="cursor-label">FLY →</span></div>
+
 <!-- Camera Dive Super-Title Overlay (Transparent over live 3D Globe Dive) -->
 <div id="dive-overlay" aria-hidden="true">
   <div id="dive-kicker">PART 01 · JAPAN</div>
@@ -1607,6 +1737,31 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
   setText('[data-cfg="group"]', PRESENTATION_CONFIG.group);
   PRESENTATION_CONFIG.speakers.forEach(s => setText(`[data-cfg="speaker${s.id}-name"]`, s.name));
 
+  // Per-Character 3D Kinetic Typography Splitter (Monumental Display Headlines)
+  function initSplitChars() {
+    const targets = document.querySelectorAll('.t-mega .mask-in, .t-huge .mask-in, .city-mega .mask-in, .slam-text .mask-in');
+    targets.forEach(el => {
+      const txt = el.textContent;
+      if (!txt) return;
+      el.setAttribute('data-split', 'true');
+      const frag = document.createDocumentFragment();
+      Array.from(txt).forEach(ch => {
+        const sp = document.createElement('span');
+        if (ch === ' ') {
+          sp.className = 'k-char k-space';
+          sp.innerHTML = '&nbsp;';
+        } else {
+          sp.className = 'k-char';
+          sp.textContent = ch;
+        }
+        frag.appendChild(sp);
+      });
+      el.textContent = '';
+      el.appendChild(frag);
+    });
+  }
+  initSplitChars();
+
   // ── 2. Cities, Coordinates & Chapters Metadata ──
   const CITIES = {
     tokyo: {
@@ -1642,6 +1797,23 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
   };
   const GLOBAL_ATMO_RGB = [0.31, 0.66, 1.0]; // #4EA8FF
 
+  // Curated 2-Color Studio Palettes for Living GLSL Perlin Silk Flow (strict >=7:1 text contrast)
+  const SILK_PALETTES = {
+    vermilion:  { a: [0.875, 0.204, 0.141], b: [0.659, 0.094, 0.059], acc: [0.941, 0.322, 0.251] }, // 3.1, 5.1
+    tokyoDark:  { a: [0.043, 0.055, 0.078], b: [0.098, 0.071, 0.106], acc: [0.161, 0.102, 0.133] }, // 5.0
+    capeSand:   { a: [0.953, 0.914, 0.847], b: [0.894, 0.824, 0.718], acc: [0.984, 0.961, 0.918] }, // 7.0
+    terracotta: { a: [0.769, 0.282, 0.145], b: [0.580, 0.176, 0.071], acc: [0.855, 0.388, 0.243] }, // 7.1
+    bcnDark:    { a: [0.043, 0.059, 0.098], b: [0.063, 0.118, 0.259], acc: [0.098, 0.184, 0.400] }, // 9.0
+    cobalt:     { a: [0.071, 0.224, 0.910], b: [0.035, 0.118, 0.588], acc: [0.161, 0.337, 1.000] }  // 9.1
+  };
+
+  function applyNoWebGLFallback() {
+    document.body.classList.add('no-webgl');
+    document.querySelectorAll('[data-fallback-bg]').forEach(el => {
+      el.style.background = el.getAttribute('data-fallback-bg');
+    });
+  }
+
   // ── 3. Unified 60fps Three.js Dual-Scene WebGL Engine ──
   const canvas = document.getElementById('webgl-canvas');
   const DEG2RAD = Math.PI / 180;
@@ -1670,6 +1842,22 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     if (diff > Math.PI) diff -= TWO_PI;
     if (diff < -Math.PI) diff += TWO_PI;
     return current + diff;
+  }
+
+  function computeGeodesicPoint(fromLat, fromLon, toLat, toLon, t) {
+    const pA = latLonToVec3(fromLat, fromLon, 1.0).normalize();
+    const pB = latLonToVec3(toLat, toLon, 1.0).normalize();
+    const dotVal = Math.min(0.9999, Math.max(-0.9999, pA.dot(pB)));
+    const omega = Math.acos(dotVal);
+    const sinOmega = Math.sin(omega) || 1;
+    const w1 = Math.sin((1 - t) * omega) / sinOmega;
+    const w2 = Math.sin(t * omega) / sinOmega;
+    const dir = new THREE.Vector3().addScaledVector(pA, w1).addScaledVector(pB, w2).normalize();
+    const peakAlt = EARTH_R * (0.16 + 0.24 * (omega / Math.PI));
+    const r = EARTH_R + 0.025 + Math.sin(t * Math.PI) * peakAlt;
+    const lat = Math.asin(Math.max(-1, Math.min(1, dir.y))) / DEG2RAD;
+    const lon = Math.atan2(-dir.z, dir.x) / DEG2RAD;
+    return { pos: dir.clone().multiplyScalar(r), lat, lon };
   }
 
   function createSyncTexture(dataUri, { wrapRepeat = false } = {}) {
@@ -1714,26 +1902,40 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     atmoIntensity: 1.05,
     activeCity: null,
     allArcsBoost: 0.55,
-    // Photo state
+    // Photo & Perlin Silk Flow state
     photoOpacity: 0.0,
     photoProgress: 0.0,
     photoSplitLeft: 0.0,
     photoScrimMode: 0.0,
     photoZoom: 1.04,
     currentPhotoKey: 'tokyoCity',
-    // Pointer state (smoothly damped for mouse parallax + liquid ripple)
+    silkMix: 0.0,
+    silkAR: 0.875, silkAG: 0.204, silkAB: 0.141,
+    silkBR: 0.659, silkBG: 0.094, silkBB: 0.059,
+    silkAccR: 0.941, silkAccG: 0.322, silkAccB: 0.251,
+    // Pointer state (smoothly damped for mouse parallax + liquid ripple + magnetic custom cursor)
     mouseX: 0.5,
     mouseY: 0.5,
     targetMouseX: 0.5,
     targetMouseY: 0.5,
     velX: 0.0,
-    velY: 0.0
+    velY: 0.0,
+    cursorRawX: -120,
+    cursorRawY: -120,
+    cursorDotX: -120,
+    cursorDotY: -120,
+    cursorRingX: -120,
+    cursorRingY: -120,
+    cursorActive: false,
+    cursorFlyTarget: null
   };
 
   let renderer = null;
   let globeScene = null, globeCamera = null, globeGroup = null;
   let atmoOuterMat = null, atmoInnerMat = null, starMat = null, earthMat = null;
   let photoScene = null, photoCamera = null, photoMat = null;
+  let cometGroup = null, cometHeadCore = null, cometHeadHalo = null, cometHeadHaloMat = null;
+  const cometTrailNodes = [];
   const arcEntries = [];
   const beaconEntries = {};
   const photoTextures = {};
@@ -1741,7 +1943,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
 
   function initWebGL() {
     if (typeof window.THREE === 'undefined') {
-      document.body.classList.add('no-webgl');
+      applyNoWebGLFallback();
       return;
     }
     try {
@@ -1752,7 +1954,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         powerPreference: 'high-performance'
       });
     } catch (err) {
-      document.body.classList.add('no-webgl');
+      applyNoWebGLFallback();
       return;
     }
 
@@ -1994,6 +2196,20 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       ring2.position.z = 0.008;
       bGroup.add(ring2);
 
+      // Beacon Strike Flash Shockwave Ring (bursts when 3D Flight Comet hits city!)
+      const flashRingGeo = new THREE.RingGeometry(0.06, 0.11, 32);
+      const flashRingMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const flashRing = new THREE.Mesh(flashRingGeo, flashRingMat);
+      flashRing.position.z = 0.014;
+      bGroup.add(flashRing);
+
       globeGroup.add(bGroup);
       beaconEntries[city.key] = {
         group: bGroup,
@@ -2003,10 +2219,47 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         ringMat1,
         ring2,
         ringMat2,
+        flashRing,
+        flashRingMat,
         phase: idx * 0.33,
-        boost: 0.0
+        boost: 0.0,
+        strikeFlash: 0.0
       };
     });
+
+    // 3D Luminous Fly-Along Flight Comet (Core + Halo + 14 Additive Trail Nodes)
+    cometGroup = new THREE.Group();
+    cometGroup.visible = false;
+    cometHeadCore = new THREE.Mesh(
+      new THREE.SphereGeometry(0.056, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    cometGroup.add(cometHeadCore);
+
+    cometHeadHaloMat = new THREE.MeshBasicMaterial({
+      color: 0xe63928,
+      transparent: true,
+      opacity: 0.88,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    cometHeadHalo = new THREE.Mesh(new THREE.SphereGeometry(0.145, 16, 16), cometHeadHaloMat);
+    cometGroup.add(cometHeadHalo);
+
+    const trailGeo = new THREE.SphereGeometry(0.044, 10, 10);
+    for (let i = 0; i < 14; i++) {
+      const tMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const node = new THREE.Mesh(trailGeo, tMat);
+      cometGroup.add(node);
+      cometTrailNodes.push({ mesh: node, mat: tMat });
+    }
+    globeGroup.add(cometGroup);
 
     // 3D Starfield / Orbital Particles (700 points, radial-fade GLSL shader)
     const starCount = 700;
@@ -2065,7 +2318,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     globeScene.add(starPoints);
 
     // ═══════════════════════════════════════════════════
-    // SCENE B: CODROPS FULL-BLEED / SPLIT GLSL PHOTO STAGE
+    // SCENE B: CODROPS PHOTO + LIVING PERLIN SILK FLOW STAGE
     // ═══════════════════════════════════════════════════
     photoScene = new THREE.Scene();
     photoCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -2084,7 +2337,11 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         uTime: { value: 0.0 },
         uSplitLeft: { value: 0.0 },
         uScrimMode: { value: 0.0 },
-        uZoom: { value: 1.04 }
+        uZoom: { value: 1.04 },
+        uSilkMix: { value: 0.0 },
+        uSilkA: { value: new THREE.Color(0.875, 0.204, 0.141) },
+        uSilkB: { value: new THREE.Color(0.659, 0.094, 0.059) },
+        uSilkAccent: { value: new THREE.Color(0.941, 0.322, 0.251) }
       },
       vertexShader: `
         varying vec2 vUv;
@@ -2107,6 +2364,10 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         uniform float uSplitLeft;
         uniform float uScrimMode;
         uniform float uZoom;
+        uniform float uSilkMix;
+        uniform vec3 uSilkA;
+        uniform vec3 uSilkB;
+        uniform vec3 uSilkAccent;
         varying vec2 vUv;
 
         mat2 getRotM(float angle) {
@@ -2138,59 +2399,83 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
           return vec3(r, g, b);
         }
 
+        vec3 computeSilk(vec2 uv, float time, vec2 mWarp) {
+          // 2 counter-drifting domain-warped Perlin octaves from seamless 3-channel uDisp
+          vec2 uv1 = fract(uv * 0.68 + vec2(time * 0.015, time * 0.010) + mWarp * 0.42);
+          vec3 n1 = texture2D(uDisp, uv1).rgb;
+          vec2 domainWarp = (n1.rg - 0.5) * 0.36;
+          vec2 uv2 = fract(uv * 1.12 + domainWarp + vec2(-time * 0.012, time * 0.014) - mWarp * 0.32);
+          vec3 n2 = texture2D(uDisp, uv2).rgb;
+
+          float fold = smoothstep(0.16, 0.86, 0.52 * n1.r + 0.48 * n2.g);
+          float ridge = pow(clamp(1.0 - abs(n2.b * 2.0 - 1.0), 0.0, 1.0), 2.5);
+          float diagGrad = clamp(uv.x * 0.36 + (1.0 - uv.y) * 0.44, 0.0, 1.0);
+          vec3 base = mix(uSilkA, uSilkB, clamp(fold * 0.76 + diagGrad * 0.24, 0.0, 1.0));
+          // Sculptural silky sheen (+/-7-10% luminance, preserving >=7:1 typography contrast)
+          base = mix(base, uSilkAccent, ridge * 0.30);
+          return base;
+        }
+
         void main() {
           if (uOpacity <= 0.002) discard;
-          if (vUv.x < uSplitLeft - 0.002) discard;
+          float silk = clamp(uSilkMix, 0.0, 1.0);
+          float photoMask = step(uSplitLeft - 0.002, vUv.x);
+          if (silk <= 0.002 && photoMask < 0.5) discard;
 
-          float paneW = max(1.0 - uSplitLeft, 0.001);
-          vec2 pUv = vec2((vUv.x - uSplitLeft) / paneW, vUv.y);
-          vec2 baseUv = coverUvs(pUv, paneW);
-
-          // Seamless liquid turbulence sample
-          vec2 dispUv = fract(pUv * 1.35 + vec2(uTime * 0.014, -uTime * 0.010));
-          vec2 disp = texture2D(uDisp, dispUv).rg * 2.0 - 1.0;
-
-          float p = clamp(uProgress, 0.0, 1.0);
-          float dt = pow(4.0 * p * (1.0 - p), 1.75);
-
-          // Codrops dual-angle rotational displacement
-          mat2 rot1 = getRotM(0.785398);
-          mat2 rot2 = getRotM(-2.356194);
-          vec2 d1 = rot1 * disp * (0.20 * p + 0.06 * dt);
-          vec2 d2 = rot2 * disp * (0.20 * (1.0 - p) + 0.06 * dt);
-
-          // Smooth pointer-velocity liquid wake around cursor
           float aspect = uViewport.x / max(uViewport.y, 1.0);
           vec2 mDiff = (vUv - uMouse) * vec2(aspect, 1.0);
           float mFall = smoothstep(0.38, 0.0, length(mDiff));
           float velMag = length(uMouseVel);
-          vec2 mWarp = (uMouseVel * 0.36 + disp * velMag * 0.24) * mFall;
 
-          // Asymmetric RGB chromatic dispersion peaking at transition midpoint & pointer motion
-          vec2 chromaShift = (disp * (0.016 * dt) + uMouseVel * (0.042 * mFall));
+          // Sample seamless liquid turbulence
+          vec2 rawDispUv = fract(vUv * 1.35 + vec2(uTime * 0.014, -uTime * 0.010));
+          vec2 rawDisp = texture2D(uDisp, rawDispUv).rg * 2.0 - 1.0;
+          vec2 mWarp = (uMouseVel * 0.36 + rawDisp * velMag * 0.24) * mFall;
 
-          vec3 col1 = sampleChromatic(uTex1, baseUv + d1 + mWarp, chromaShift);
-          vec3 col2 = sampleChromatic(uTex2, baseUv + d2 + mWarp, chromaShift);
-          vec3 col = mix(col1, col2, p);
+          vec3 silkCol = (silk > 0.002) ? computeSilk(vUv, uTime, mWarp) : vec3(0.0);
+          vec3 photoCol = silkCol;
 
-          // Baked Editorial Contrast Scrims (for >=7:1 typography readability)
-          if (uScrimMode > 0.5 && uScrimMode < 1.5) {
-            // Mode 1: Tokyo left editorial dark scrim
-            float sLeft = smoothstep(0.95, 0.0, vUv.x) * 0.68 + smoothstep(0.45, 0.0, vUv.y) * 0.22;
-            col = mix(col, vec3(0.031, 0.035, 0.047), clamp(sLeft, 0.0, 0.78));
-          } else if (uScrimMode >= 1.5 && uScrimMode < 2.5) {
-            // Mode 2: Cape Town warm sand sunlit sky scrim + grounded bottom dark fade
-            float skyFade = smoothstep(0.46, 0.96, vUv.y) * 0.72;
-            col = mix(col, vec3(0.953, 0.914, 0.847), clamp(skyFade, 0.0, 0.76));
-            float botFade = smoothstep(0.28, 0.0, vUv.y) * 0.56;
-            col = mix(col, vec3(0.06, 0.05, 0.045), botFade);
-          } else if (uScrimMode >= 2.5) {
-            // Mode 3: Barcelona Klein cobalt sunlit scrim
-            float cobFade = smoothstep(0.85, 0.0, vUv.x) * 0.42 + smoothstep(0.35, 1.0, vUv.y) * 0.24;
-            col = mix(col, vec3(0.027, 0.098, 0.36), clamp(cobFade, 0.0, 0.54));
+          if (silk < 0.998 && photoMask > 0.5) {
+            float paneW = max(1.0 - uSplitLeft, 0.001);
+            vec2 pUv = vec2((vUv.x - uSplitLeft) / paneW, vUv.y);
+            vec2 baseUv = coverUvs(pUv, paneW);
+
+            vec2 dispUv = fract(pUv * 1.35 + vec2(uTime * 0.014, -uTime * 0.010));
+            vec2 disp = texture2D(uDisp, dispUv).rg * 2.0 - 1.0;
+
+            float p = clamp(uProgress, 0.0, 1.0);
+            float dt = pow(4.0 * p * (1.0 - p), 1.75);
+
+            // Codrops dual-angle rotational displacement
+            mat2 rot1 = getRotM(0.785398);
+            mat2 rot2 = getRotM(-2.356194);
+            vec2 d1 = rot1 * disp * (0.20 * p + 0.06 * dt);
+            vec2 d2 = rot2 * disp * (0.20 * (1.0 - p) + 0.06 * dt);
+
+            vec2 chromaShift = (disp * (0.016 * dt) + uMouseVel * (0.042 * mFall));
+            vec3 col1 = sampleChromatic(uTex1, baseUv + d1 + mWarp, chromaShift);
+            vec3 col2 = sampleChromatic(uTex2, baseUv + d2 + mWarp, chromaShift);
+            photoCol = mix(col1, col2, p);
+
+            // Baked Editorial Contrast Scrims (for >=7:1 typography readability)
+            if (uScrimMode > 0.5 && uScrimMode < 1.5) {
+              float sLeft = smoothstep(0.95, 0.0, vUv.x) * 0.68 + smoothstep(0.45, 0.0, vUv.y) * 0.22;
+              photoCol = mix(photoCol, vec3(0.031, 0.035, 0.047), clamp(sLeft, 0.0, 0.78));
+            } else if (uScrimMode >= 1.5 && uScrimMode < 2.5) {
+              float skyFade = smoothstep(0.46, 0.96, vUv.y) * 0.72;
+              photoCol = mix(photoCol, vec3(0.953, 0.914, 0.847), clamp(skyFade, 0.0, 0.76));
+              float botFade = smoothstep(0.28, 0.0, vUv.y) * 0.56;
+              photoCol = mix(photoCol, vec3(0.06, 0.05, 0.045), botFade);
+            } else if (uScrimMode >= 2.5) {
+              float cobFade = smoothstep(0.85, 0.0, vUv.x) * 0.42 + smoothstep(0.35, 1.0, vUv.y) * 0.24;
+              photoCol = mix(photoCol, vec3(0.027, 0.098, 0.36), clamp(cobFade, 0.0, 0.54));
+            }
           }
 
-          gl_FragColor = vec4(col, uOpacity);
+          vec3 finalCol = mix(photoCol, silkCol, silk);
+          float outAlpha = uOpacity * max(photoMask, silk);
+          if (outAlpha <= 0.002) discard;
+          gl_FragColor = vec4(finalCol, outAlpha);
         }
       `,
       transparent: true,
@@ -2215,7 +2500,11 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       photoMat.uniforms.uViewport.value.set(w, h);
     });
 
-    // Pointer tracking for smooth mouse parallax + liquid ripple
+    // Pointer tracking + Magnetic Custom Inertia Cursor setup (fine desktop pointers only)
+    const cursorDotEl = document.getElementById('cursor-dot');
+    const cursorRingEl = document.getElementById('cursor-ring');
+    const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
     let lastMx = 0.5, lastMy = 0.5;
     window.addEventListener('mousemove', (e) => {
       const nx = e.clientX / Math.max(window.innerWidth, 1);
@@ -2228,9 +2517,44 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       lastMy = ny;
       glState.velX = Math.max(-0.25, Math.min(0.25, glState.velX + dx * 2.2));
       glState.velY = Math.max(-0.25, Math.min(0.25, glState.velY + dy * 2.2));
+
+      if (isFinePointer) {
+        if (!glState.cursorActive) {
+          glState.cursorActive = true;
+          glState.cursorDotX = e.clientX;
+          glState.cursorDotY = e.clientY;
+          glState.cursorRingX = e.clientX;
+          glState.cursorRingY = e.clientY;
+          document.body.classList.add('has-custom-cursor');
+        }
+        glState.cursorRawX = e.clientX;
+        glState.cursorRawY = e.clientY;
+
+        const ovOpen = document.getElementById('overview').classList.contains('is-open');
+        const flyEl = !ovOpen && e.target && e.target.closest ? e.target.closest('[data-cursor="fly"]') : null;
+        if (flyEl) {
+          glState.cursorFlyTarget = flyEl;
+          document.body.classList.add('cursor-fly');
+          document.body.classList.remove('cursor-photo');
+          document.documentElement.style.setProperty('--cursor-fly-bg', flyEl.getAttribute('data-cursor-color') || '#E63928');
+        } else {
+          glState.cursorFlyTarget = null;
+          document.body.classList.remove('cursor-fly');
+          const overLivePhoto = !ovOpen && glState.photoOpacity > 0.5 && glState.silkMix < 0.25 && nx >= (glState.photoSplitLeft - 0.01);
+          document.body.classList.toggle('cursor-photo', overLivePhoto);
+        }
+      }
     });
 
-    // Single 60fps RequestAnimationFrame Loop
+    document.addEventListener('mouseleave', () => {
+      if (isFinePointer) {
+        glState.cursorActive = false;
+        glState.cursorFlyTarget = null;
+        document.body.classList.remove('has-custom-cursor', 'cursor-fly', 'cursor-photo');
+      }
+    });
+
+    // Single 60fps RequestAnimationFrame Loop (WebGL Dual-Scene + Magnetic Inertia Cursor)
     let lastTime = performance.now();
     function tick(now) {
       requestAnimationFrame(tick);
@@ -2243,6 +2567,25 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       glState.mouseY += (glState.targetMouseY - glState.mouseY) * 0.12;
       glState.velX *= 0.88;
       glState.velY *= 0.88;
+
+      // Update Magnetic Inertia Custom Cursor in same 60fps loop (ZERO extra RAF loops!)
+      if (glState.cursorActive && cursorDotEl && cursorRingEl) {
+        let tx = glState.cursorRawX;
+        let ty = glState.cursorRawY;
+        if (glState.cursorFlyTarget) {
+          const rect = glState.cursorFlyTarget.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.5;
+          tx = glState.cursorRawX + (cx - glState.cursorRawX) * 0.12;
+          ty = glState.cursorRawY + (cy - glState.cursorRawY) * 0.12;
+        }
+        glState.cursorDotX += (glState.cursorRawX - glState.cursorDotX) * 0.42;
+        glState.cursorDotY += (glState.cursorRawY - glState.cursorDotY) * 0.42;
+        glState.cursorRingX += (tx - glState.cursorRingX) * 0.16;
+        glState.cursorRingY += (ty - glState.cursorRingY) * 0.16;
+        cursorDotEl.style.transform = `translate3d(${glState.cursorDotX.toFixed(1)}px, ${glState.cursorDotY.toFixed(1)}px, 0)`;
+        cursorRingEl.style.transform = `translate3d(${glState.cursorRingX.toFixed(1)}px, ${glState.cursorRingY.toFixed(1)}px, 0)`;
+      }
 
       if (glState.autoSpin) {
         glState.rotY += dt * glState.spinSpeed;
@@ -2287,12 +2630,21 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
           entry.mat.uniforms.uOpacity.value = 0.96 * glState.globeVisible;
         }
 
-        // Pulsing 3D city beacons
+        // Pulsing 3D city beacons + Comet Strike Flash Shockwave
         Object.keys(beaconEntries).forEach(k => {
           const b = beaconEntries[k];
           const isAct = (glState.activeCity === k);
           b.boost += ((isAct ? 1.0 : 0.0) - b.boost) * 0.12;
-          const scaleBase = 1.0 + b.boost * 0.55;
+          if (b.strikeFlash > 0.005) {
+            b.strikeFlash *= 0.90;
+            const sf = 1.0 - b.strikeFlash;
+            b.flashRing.scale.setScalar(1.0 + sf * 6.8);
+            b.flashRingMat.opacity = b.strikeFlash * 0.98 * glState.globeVisible;
+          } else {
+            b.strikeFlash = 0.0;
+            b.flashRingMat.opacity = 0.0;
+          }
+          const scaleBase = 1.0 + b.boost * 0.55 + b.strikeFlash * 1.15;
           b.core.scale.setScalar(scaleBase);
           b.halo.scale.setScalar(scaleBase * (1.0 + 0.15 * Math.sin(elapsed * 3.5 + b.phase * 6.0)));
 
@@ -2313,7 +2665,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         renderer.render(globeScene, globeCamera);
       }
 
-      // Render Scene B (Codrops GLSL Photo Stage) cleanly over Scene A
+      // Render Scene B (Codrops GLSL Photo + Perlin Silk Flow Stage) cleanly over Scene A
       if (glState.photoOpacity > 0.002) {
         photoMat.uniforms.uTime.value = elapsed;
         photoMat.uniforms.uOpacity.value = glState.photoOpacity;
@@ -2321,6 +2673,10 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         photoMat.uniforms.uSplitLeft.value = glState.photoSplitLeft;
         photoMat.uniforms.uScrimMode.value = glState.photoScrimMode;
         photoMat.uniforms.uZoom.value = glState.photoZoom;
+        photoMat.uniforms.uSilkMix.value = glState.silkMix;
+        photoMat.uniforms.uSilkA.value.setRGB(glState.silkAR, glState.silkAG, glState.silkAB);
+        photoMat.uniforms.uSilkB.value.setRGB(glState.silkBR, glState.silkBG, glState.silkBB);
+        photoMat.uniforms.uSilkAccent.value.setRGB(glState.silkAccR, glState.silkAccG, glState.silkAccB);
         photoMat.uniforms.uMouse.value.set(glState.mouseX, glState.mouseY);
         photoMat.uniforms.uMouseVel.value.set(glState.velX, glState.velY);
         renderer.clearDepth();
@@ -2402,6 +2758,8 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       cameraDiveTL = null;
       const diveEl = document.getElementById('dive-overlay');
       gsap.set(diveEl, { visibility: 'hidden', opacity: 0 });
+      if (cometGroup) cometGroup.visible = false;
+      Object.keys(beaconEntries).forEach(k => { beaconEntries[k].strikeFlash = 0.0; });
       glState.camFov = 42.0;
       if (globeCamera) {
         globeCamera.fov = 42.0;
@@ -2414,8 +2772,9 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
           commitSlide(pending.idx, pending.st, { immediate: true });
           return true;
         }
-        // Dive already committed DOM at 0.68s; snap final WebGL photo/globe values cleanly
+        // Dive already committed DOM; snap final WebGL photo/globe values cleanly
         glState.globeVisible = 0.0;
+        glState.silkMix = 0.0;
         glState.photoProgress = 0.0;
         glState.photoOpacity = 1.0;
       }
@@ -2423,7 +2782,51 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     return false;
   }
 
-  // Helper: Set or Liquid-Morph Photo Stage
+  // Helper: Show Living GLSL Perlin Silk Flow Palette (Pros/Cons & Solutions)
+  function showWebGLSilk(paletteKey, { immediate = false, morph = false } = {}) {
+    if (!glState.ready || !photoMat) return;
+    const pal = SILK_PALETTES[paletteKey] || SILK_PALETTES.vermilion;
+    if (photoMorphTL) { photoMorphTL.kill(); photoMorphTL = null; }
+    if (kenBurnsTween) { kenBurnsTween.kill(); kenBurnsTween = null; }
+
+    const targetProps = {
+      silkAR: pal.a[0], silkAG: pal.a[1], silkAB: pal.a[2],
+      silkBR: pal.b[0], silkBG: pal.b[1], silkBB: pal.b[2],
+      silkAccR: pal.acc[0], silkAccG: pal.acc[1], silkAccB: pal.acc[2],
+      silkMix: 1.0,
+      photoOpacity: 1.0,
+      photoSplitLeft: 0.0
+    };
+
+    if (immediate) {
+      Object.assign(glState, targetProps);
+      glState.photoProgress = 0.0;
+      return;
+    }
+
+    if (morph && glState.photoOpacity > 0.25) {
+      // Smooth liquid palette morph (Silk <-> Silk or Split Photo -> Silk!)
+      photoMorphTL = gsap.to(glState, Object.assign({
+        duration: 0.78,
+        ease: 'expo.inOut'
+      }, targetProps));
+    } else {
+      // Fresh reveal (e.g., Globe -> Vermilion Silk on 3.0 -> 3.1)
+      glState.silkAR = pal.a[0]; glState.silkAG = pal.a[1]; glState.silkAB = pal.a[2];
+      glState.silkBR = pal.b[0]; glState.silkBG = pal.b[1]; glState.silkBB = pal.b[2];
+      glState.silkAccR = pal.acc[0]; glState.silkAccG = pal.acc[1]; glState.silkAccB = pal.acc[2];
+      glState.silkMix = 1.0;
+      glState.photoSplitLeft = 0.0;
+      glState.photoOpacity = 0.0;
+      photoMorphTL = gsap.to(glState, {
+        photoOpacity: 1.0,
+        duration: 0.56,
+        ease: 'power3.out'
+      });
+    }
+  }
+
+  // Helper: Set or Liquid-Morph Photo Stage (seamlessly dissolves Silk -> Split Photo too!)
   function showWebGLPhoto(photoKey, { splitLeft = 0.0, scrimMode = 0.0, liquidMorph = false, fadeReveal = false } = {}) {
     if (!glState.ready || !photoMat) return;
     if (photoMorphTL) { photoMorphTL.kill(); photoMorphTL = null; }
@@ -2431,11 +2834,30 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
 
     const targetTex = photoTextures[photoKey] || photoTextures.tokyoCity;
     const prevTex = photoTextures[glState.currentPhotoKey] || targetTex;
+    const wasSilk = glState.silkMix > 0.35 && glState.photoOpacity > 0.25;
     glState.currentPhotoKey = photoKey;
 
-    if (liquidMorph && glState.photoOpacity > 0.25) {
+    if (wasSilk && fadeReveal) {
+      // Liquid dissolve from Perlin Silk -> Verdict Split Photo!
+      photoMat.uniforms.uTex1.value = targetTex;
+      photoMat.uniforms.uTex2.value = targetTex;
+      glState.photoScrimMode = scrimMode;
+      glState.photoProgress = 0.28;
+      glState.photoOpacity = 1.0;
+
+      photoMorphTL = gsap.timeline();
+      photoMorphTL.to(glState, {
+        silkMix: 0.0,
+        photoSplitLeft: splitLeft,
+        photoProgress: 1.0,
+        duration: 0.82,
+        ease: 'expo.inOut',
+        onComplete: () => { glState.photoProgress = 0.0; }
+      }, 0);
+    } else if (liquidMorph && glState.photoOpacity > 0.25 && !wasSilk) {
       photoMat.uniforms.uTex1.value = prevTex;
       photoMat.uniforms.uTex2.value = targetTex;
+      glState.silkMix = 0.0;
       glState.photoProgress = 0.0;
       glState.photoOpacity = 1.0;
 
@@ -2456,6 +2878,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     } else if (fadeReveal) {
       photoMat.uniforms.uTex1.value = targetTex;
       photoMat.uniforms.uTex2.value = targetTex;
+      glState.silkMix = 0.0;
       glState.photoSplitLeft = splitLeft;
       glState.photoScrimMode = scrimMode;
       glState.photoProgress = 0.32;
@@ -2471,6 +2894,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     } else {
       photoMat.uniforms.uTex1.value = targetTex;
       photoMat.uniforms.uTex2.value = targetTex;
+      glState.silkMix = 0.0;
       glState.photoProgress = 0.0;
       glState.photoSplitLeft = splitLeft;
       glState.photoScrimMode = scrimMode;
@@ -2493,8 +2917,14 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     if (immediate) {
       glState.photoOpacity = 0.0;
       glState.photoProgress = 0.0;
+      glState.silkMix = 0.0;
     } else {
-      photoMorphTL = gsap.to(glState, { photoOpacity: 0.0, duration: 0.35, ease: 'power2.out' });
+      photoMorphTL = gsap.to(glState, {
+        photoOpacity: 0.0,
+        duration: 0.35,
+        ease: 'power2.out',
+        onComplete: () => { glState.silkMix = 0.0; }
+      });
     }
   }
 
@@ -2562,8 +2992,8 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       const tel = document.getElementById('orbit-telemetry');
       if (tel) { tel.textContent = 'ORBIT FOCUS · GLOBAL NETWORK'; tel.style.color = ''; }
     } else if (slideNum === 3) {
-      hideWebGLPhoto(immediate);
       if (st === 0) {
+        hideWebGLPhoto(immediate);
         setGlobeState({
           globeVisible: 1.0,
           globeNdcX: 0.46,
@@ -2577,7 +3007,8 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
           atmoRGB: CITIES.tokyo.atmoRGB
         }, { duration: dur });
       } else {
-        setGlobeState({ globeVisible: 0.0, autoSpin: false }, { duration: immediate ? 0 : 0.35 });
+        setGlobeState({ globeVisible: 0.0, autoSpin: false }, { duration: immediate ? 0 : 0.42 });
+        showWebGLSilk('vermilion', { immediate, morph: false });
       }
     } else if (slideNum === 4) {
       lastCityKey = 'tokyo';
@@ -2590,10 +3021,12 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     } else if (slideNum === 5) {
       lastCityKey = 'tokyo';
       setGlobeState({ globeVisible: 0.0, autoSpin: false }, { duration: 0 });
-      if (st === 2) {
-        showWebGLPhoto('tokyoCity', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
+      if (st === 0) {
+        showWebGLSilk('tokyoDark', { immediate, morph: fromSameSlide });
+      } else if (st === 1) {
+        showWebGLSilk('vermilion', { immediate, morph: fromSameSlide });
       } else {
-        hideWebGLPhoto(immediate);
+        showWebGLPhoto('tokyoCity', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
       }
     } else if (slideNum === 6) {
       lastCityKey = 'capetown';
@@ -2606,10 +3039,12 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     } else if (slideNum === 7) {
       lastCityKey = 'capetown';
       setGlobeState({ globeVisible: 0.0, autoSpin: false }, { duration: 0 });
-      if (st === 2) {
-        showWebGLPhoto('capetownWork', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
+      if (st === 0) {
+        showWebGLSilk('capeSand', { immediate, morph: fromSameSlide });
+      } else if (st === 1) {
+        showWebGLSilk('terracotta', { immediate, morph: fromSameSlide });
       } else {
-        hideWebGLPhoto(immediate);
+        showWebGLPhoto('capetownWork', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
       }
     } else if (slideNum === 8) {
       lastCityKey = 'barcelona';
@@ -2622,10 +3057,12 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     } else if (slideNum === 9) {
       lastCityKey = 'barcelona';
       setGlobeState({ globeVisible: 0.0, autoSpin: false }, { duration: 0 });
-      if (st === 2) {
-        showWebGLPhoto('barcelonaWork', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
+      if (st === 0) {
+        showWebGLSilk('bcnDark', { immediate, morph: fromSameSlide });
+      } else if (st === 1) {
+        showWebGLSilk('cobalt', { immediate, morph: fromSameSlide });
       } else {
-        hideWebGLPhoto(immediate);
+        showWebGLPhoto('barcelonaWork', { splitLeft: 0.56, scrimMode: 0.0, fadeReveal: !immediate });
       }
     } else if (slideNum === 10) {
       hideWebGLPhoto(immediate);
@@ -2672,7 +3109,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     }
   }
 
-  // ── 5. Seamless 1.05s Orbital Camera Dive Choreography (Slides 4, 6, 8) ──
+  // ── 5. True 3D Geodesic Comet Fly-Along + Parabolic FOV Camera Dive (Slides 4, 6, 8) ──
   function playCameraDive(cityKey, targetIdx, targetSt) {
     const city = CITIES[cityKey];
     if (!glState.ready || !city) {
@@ -2683,12 +3120,16 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     killAllTransitions({ commitPendingDive: false });
     pendingDiveTarget = { idx: targetIdx, st: targetSt };
 
-    // Hide current slide DOM so the 3D Earth shines unobstructed during dive
+    // Hide current slide DOM so the 3D Earth & flying comet shine unobstructed
     activeSceneEl = null;
     slides.forEach(sl => {
       sl.classList.remove('is-active');
       sl.querySelectorAll(':scope > .scene').forEach(cleanupScene);
     });
+
+    // Clear magnetic cursor fly state during transit
+    glState.cursorFlyTarget = null;
+    document.body.classList.remove('cursor-fly', 'cursor-photo');
 
     // Prepare dive super-title overlay
     const diveEl = document.getElementById('dive-overlay');
@@ -2702,21 +3143,37 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     gsap.set(diveEl, { visibility: 'visible', opacity: 1 });
     gsap.set([diveKicker, diveWord, diveCoords], { y: 34, opacity: 0, scale: 0.96 });
 
-    // Start globe near previous city (if transitioning city -> city) or current orbital angle
+    // Pick origin coordinates for the 3D Geodesic Flight Comet
+    let origin = { lat: 51.5, lon: 18.0 }; // Europe departure toward Tokyo
+    if (lastCityKey && CITIES[lastCityKey] && lastCityKey !== cityKey) {
+      origin = CITIES[lastCityKey];
+    } else if (cityKey === 'capetown') {
+      origin = CITIES.tokyo;
+    } else if (cityKey === 'barcelona') {
+      origin = CITIES.capetown;
+    }
+
+    const startEuler = cityTargetEuler(origin.lat, origin.lon);
     glState.autoSpin = false;
     glState.activeCity = cityKey;
     glState.allArcsBoost = 0.0;
     glState.globeVisible = 1.0;
+    glState.rotX = startEuler.rotX;
+    glState.rotY = shortestAngleTarget(glState.rotY, startEuler.rotY);
+    glState.camDist = 5.8;
 
-    if (lastCityKey && CITIES[lastCityKey] && lastCityKey !== cityKey && glState.camDist < 5.2) {
-      const prevEuler = cityTargetEuler(CITIES[lastCityKey].lat, CITIES[lastCityKey].lon);
-      glState.rotX = prevEuler.rotX;
-      glState.rotY = prevEuler.rotY;
-      glState.camDist = 6.2;
-      glState.globeNdcX = 0.0;
-      glState.globeNdcY = 0.0;
-    } else if (glState.camDist < 5.0) {
-      glState.camDist = 6.4;
+    // Configure 3D Luminous Flight Comet
+    const cometAccent = new THREE.Color(city.colorHex);
+    const whiteCol = new THREE.Color(0xffffff);
+    if (cometGroup && cometHeadHaloMat) {
+      cometHeadHaloMat.color.copy(cometAccent);
+      cometGroup.visible = true;
+      cometHeadCore.scale.setScalar(1.0);
+      cometHeadHalo.scale.setScalar(1.0);
+      for (let i = 0; i < cometTrailNodes.length; i++) {
+        cometTrailNodes[i].mat.color.copy(whiteCol).lerp(cometAccent, i / cometTrailNodes.length);
+        cometTrailNodes[i].mat.opacity = 0.0;
+      }
     }
 
     // Prepare target city photo texture for liquid reveal at dive apex
@@ -2731,18 +3188,19 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     glState.photoZoom = 1.14;
     glState.photoProgress = 0.0;
 
-    const targetEuler = cityTargetEuler(city.lat, city.lon);
-    const destRotY = shortestAngleTarget(glState.rotY, targetEuler.rotY);
+    const flightProxy = { t: 0.0 };
 
     cameraDiveTL = gsap.timeline({
       onComplete: () => {
         gsap.set(diveEl, { visibility: 'hidden', opacity: 0 });
+        if (cometGroup) cometGroup.visible = false;
         glState.camFov = 42.0;
         if (globeCamera) {
           globeCamera.fov = 42.0;
           globeCamera.updateProjectionMatrix();
         }
         glState.globeVisible = 0.0;
+        glState.silkMix = 0.0;
         glState.photoProgress = 0.0;
         glState.photoOpacity = 1.0;
         cameraDiveTL = null;
@@ -2750,23 +3208,62 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
       }
     });
 
-    // Clear previous photo rapidly if one was active
-    cameraDiveTL.to(glState, { photoOpacity: 0.0, duration: 0.14, ease: 'power2.out' }, 0);
+    // Clear previous photo/silk rapidly
+    cameraDiveTL.to(glState, { photoOpacity: 0.0, duration: 0.14, ease: 'power2.out', onComplete: () => { glState.silkMix = 0.0; } }, 0);
 
-    // 0.0 -> 0.45s: Rapid orbital sweep to exact city coordinates + atmosphere tint
+    // 0.00 -> 0.72s: 3D Geodesic Comet Fly-Along across continents with live camera tracking!
     cameraDiveTL.to(glState, {
       globeNdcX: 0.0,
       globeNdcY: 0.0,
-      rotX: targetEuler.rotX,
-      rotY: destRotY,
       atmoR: city.atmoRGB[0],
       atmoG: city.atmoRGB[1],
       atmoB: city.atmoRGB[2],
-      duration: 0.48,
-      ease: 'power3.inOut'
+      duration: 0.46,
+      ease: 'power3.out'
     }, 0);
 
-    // Super-title flash over orbital globe
+    // Gentle altitude pull-out while crossing continents -> dip into destination
+    cameraDiveTL
+      .to(glState, { camDist: 6.8, duration: 0.34, ease: 'power2.out' }, 0.0)
+      .to(glState, { camDist: 5.2, duration: 0.36, ease: 'power2.inOut' }, 0.34);
+
+    cameraDiveTL.to(flightProxy, {
+      t: 1.0,
+      duration: 0.72,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        const t = flightProxy.t;
+        const headSample = computeGeodesicPoint(origin.lat, origin.lon, city.lat, city.lon, t);
+        if (cometGroup) {
+          cometHeadCore.position.copy(headSample.pos);
+          cometHeadHalo.position.copy(headSample.pos);
+          const fadeOut = t > 0.92 ? Math.max(0, (1.0 - t) / 0.08) : 1.0;
+          cometHeadCore.scale.setScalar(0.85 + 0.35 * Math.sin(t * Math.PI) * fadeOut);
+          cometHeadHalo.scale.setScalar((0.9 + 0.4 * Math.sin(t * Math.PI)) * fadeOut);
+
+          for (let i = 0; i < cometTrailNodes.length; i++) {
+            const frac = (i + 1) / cometTrailNodes.length;
+            const ti = Math.max(0.0, t - (i + 1) * 0.022);
+            const nodeSample = computeGeodesicPoint(origin.lat, origin.lon, city.lat, city.lon, ti);
+            const n = cometTrailNodes[i];
+            n.mesh.position.copy(nodeSample.pos);
+            const sc = (1.0 - frac * 0.78) * (t > 0.02 ? 1.0 : t / 0.02);
+            n.mesh.scale.setScalar(Math.max(0.05, sc));
+            n.mat.opacity = Math.pow(1.0 - frac, 1.55) * 0.88 * (t > 0.02 ? 1.0 : t / 0.02) * fadeOut;
+          }
+        }
+        // Camera tracks smoothly along the comet's live lat/lon over the Earth
+        const liveEuler = cityTargetEuler(headSample.lat, headSample.lon);
+        glState.rotX = liveEuler.rotX;
+        glState.rotY = shortestAngleTarget(glState.rotY, liveEuler.rotY);
+      }
+    }, 0.0);
+
+    // 0.64s: Beacon Strike Flash + Monumental City Super-Title!
+    cameraDiveTL.add(() => {
+      if (beaconEntries[cityKey]) beaconEntries[cityKey].strikeFlash = 1.0;
+    }, 0.64);
+
     cameraDiveTL
       .to([diveKicker, diveWord, diveCoords], {
         y: 0,
@@ -2775,40 +3272,40 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         duration: 0.28,
         stagger: 0.035,
         ease: 'power4.out'
-      }, 0.10)
+      }, 0.34)
       .to([diveKicker, diveWord, diveCoords], {
         y: -26,
         opacity: 0,
         scale: 1.06,
         duration: 0.24,
         ease: 'power2.in'
-      }, 0.48);
+      }, 0.72);
 
-    // 0.34 -> 0.86s: Camera Dive straight into the glowing city beacon + parabolic FOV warp (42 -> 68 -> 42)
+    // 0.70 -> 1.25s: Parabolic FOV Camera Dive straight into the glowing city beacon!
     cameraDiveTL
-      .to(glState, { camDist: 2.45, duration: 0.54, ease: 'expo.in' }, 0.30)
-      .to(glState, { camFov: 68.0, duration: 0.32, ease: 'power2.in' }, 0.34)
-      .to(glState, { camFov: 42.0, duration: 0.32, ease: 'power3.out' }, 0.66);
+      .add(() => { if (cometGroup) cometGroup.visible = false; }, 0.74)
+      .to(glState, { camDist: 2.45, duration: 0.50, ease: 'expo.in' }, 0.70)
+      .to(glState, { camFov: 68.0, duration: 0.28, ease: 'power2.in' }, 0.70)
+      .to(glState, { camFov: 42.0, duration: 0.28, ease: 'power3.out' }, 0.98);
 
-    // 0.52 -> 1.04s: Liquid GLSL Photo Sweep + Chromatic RGB peak landing cleanly on city photo
+    // 0.78 -> 1.25s: Codrops Liquid RGB Photo Reveal landing cleanly on city photo
     cameraDiveTL
-      .to(glState, { photoOpacity: 1.0, duration: 0.34, ease: 'power2.out' }, 0.54)
+      .to(glState, { photoOpacity: 1.0, duration: 0.34, ease: 'power2.out' }, 0.80)
       .fromTo(glState,
         { photoProgress: 0.25 },
-        { photoProgress: 1.0, duration: 0.52, ease: 'power3.out' },
-        0.52
+        { photoProgress: 1.0, duration: 0.48, ease: 'power3.out' },
+        0.78
       )
-      .to(glState, { photoZoom: 1.04, duration: 0.54, ease: 'power2.out' }, 0.52);
+      .to(glState, { photoZoom: 1.04, duration: 0.50, ease: 'power2.out' }, 0.78);
 
     // Commit target slide DOM typography right as the photo locks in
     cameraDiveTL.add(() => {
       pendingDiveTarget = null;
       lastCityKey = cityKey;
       commitSlideDOMOnly(targetIdx, targetSt);
-      // Start gentle post-dive Ken Burns
       if (kenBurnsTween) kenBurnsTween.kill();
       kenBurnsTween = gsap.to(glState, { photoZoom: 1.01, duration: 8.5, ease: 'power1.out' });
-    }, 0.68);
+    }, 0.90);
   }
 
   // ── 6. Slide 2 Interactive Hover -> Live 3D Globe Orbit ──
@@ -2861,6 +3358,88 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     });
   });
 
+  // ── 6B. Slide 10 Interactive Comparison Columns <-> Live 3D Globe + 3D Card Tilt + RGB Flash ──
+  const compareCols = Array.from(document.querySelectorAll('.compare-col[data-city-key]'));
+  compareCols.forEach(col => {
+    const cityKey = col.getAttribute('data-city-key');
+    const city = CITIES[cityKey];
+    const imgBox = col.querySelector('.compare-img-box');
+
+    col.addEventListener('mouseenter', () => {
+      if (slideIdx !== 9 || stepIdx !== 0 || !city) return;
+      compareCols.forEach(other => other.classList.toggle('is-dimmed', other !== col));
+
+      if (imgBox) {
+        imgBox.classList.remove('is-rgb-flash');
+        void imgBox.offsetWidth;
+        imgBox.classList.add('is-rgb-flash');
+      }
+
+      const eul = cityTargetEuler(city.lat, city.lon);
+      setGlobeState({
+        autoSpin: false,
+        activeCity: cityKey,
+        allArcsBoost: 0.0,
+        globeVisible: 0.92,
+        globeNdcX: 0.0,
+        globeNdcY: -0.06,
+        rotX: eul.rotX,
+        rotY: eul.rotY,
+        camDist: 7.20,
+        atmoRGB: city.atmoRGB
+      }, { duration: 0.78, ease: 'power3.out' });
+    });
+
+    col.addEventListener('mousemove', (e) => {
+      if (slideIdx !== 9 || stepIdx !== 0 || !imgBox) return;
+      const rect = col.getBoundingClientRect();
+      const rx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) - 0.5;
+      const ry = ((e.clientY - rect.top) / Math.max(rect.height, 1)) - 0.5;
+      gsap.to(imgBox, {
+        rotateY: rx * 14,
+        rotateX: -ry * 10,
+        scale: 1.035,
+        transformPerspective: 800,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto'
+      });
+    });
+
+    col.addEventListener('mouseleave', () => {
+      compareCols.forEach(other => other.classList.remove('is-dimmed'));
+      if (imgBox) {
+        imgBox.classList.remove('is-rgb-flash');
+        gsap.to(imgBox, {
+          rotateY: 0,
+          rotateX: 0,
+          scale: 1,
+          duration: 0.45,
+          ease: 'power3.out',
+          overwrite: 'auto'
+        });
+      }
+      if (slideIdx !== 9 || stepIdx !== 0) return;
+      setGlobeState({
+        autoSpin: true,
+        activeCity: null,
+        allArcsBoost: 1.0,
+        globeVisible: 0.68,
+        globeNdcX: 0.0,
+        globeNdcY: -0.14,
+        rotX: 0.20,
+        camDist: 7.85,
+        atmoRGB: GLOBAL_ATMO_RGB
+      }, { duration: 0.85, ease: 'power2.out' });
+    });
+
+    col.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetSlide = Number(col.getAttribute('data-jump-slide')) - 1;
+      goTo(targetSlide, 0, { useDive: true });
+    });
+  });
+
   // ── 7. Chrome & Progress Sync ──
   function updateChrome(sEl, activeScene) {
     const chrome = (activeScene && activeScene.getAttribute('data-chrome-override')) || sEl.getAttribute('data-chrome') || 'light';
@@ -2902,12 +3481,13 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     Array.from(ovGrid.children).forEach((t, i) => t.classList.toggle('current', i === slideIdx));
   }
 
-  // ── 8. GSAP DOM Choreography ──
+  // ── 8. GSAP DOM Choreography (Per-Char 3D Kinetic Typography) ──
   function animateContainerIn(container) {
     if (activeTL) { activeTL.kill(); activeTL = null; }
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-    const masks = container.querySelectorAll('.anim-in');
+    const chars = container.querySelectorAll('.k-char');
+    const masks = container.querySelectorAll('.anim-in:not([data-split="true"])');
     const rulesH = container.querySelectorAll('.anim-rule');
     const rulesV = container.querySelectorAll('.anim-rule-v');
     const rows = container.querySelectorAll('.anim-row');
@@ -2915,11 +3495,18 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     const refs = container.querySelectorAll('.anim-ref');
     const svgDraws = container.querySelectorAll('.svg-draw');
 
+    if (chars.length) {
+      tl.fromTo(chars,
+        { yPercent: 118, rotateX: -72, opacity: 0, transformOrigin: '50% 100%' },
+        { yPercent: 0, rotateX: 0, opacity: 1, duration: 0.74, stagger: 0.022, ease: 'expo.out' },
+        0.04
+      );
+    }
     if (masks.length) {
       tl.fromTo(masks,
         { yPercent: 112, opacity: 0 },
         { yPercent: 0, opacity: 1, duration: 0.74, stagger: 0.055, ease: 'power4.out' },
-        0.04
+        chars.length ? 0.14 : 0.04
       );
     }
     if (rulesH.length) {
@@ -2964,6 +3551,16 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     if (pd) {
       gsap.killTweensOf(pd);
       gsap.set(pd, { clearProps: 'transform,opacity' });
+    }
+    const chars = sc.querySelectorAll('.k-char');
+    if (chars.length) {
+      gsap.killTweensOf(chars);
+      gsap.set(chars, { clearProps: 'transform,opacity' });
+    }
+    const anims = sc.querySelectorAll('.anim-in');
+    if (anims.length) {
+      gsap.killTweensOf(anims);
+      gsap.set(anims, { clearProps: 'transform,opacity' });
     }
   }
 
@@ -3085,6 +3682,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         animateContainerIn(sEl);
         gsap.set(rule, { scaleX: 0 });
       } else {
+        gsap.set(sEl.querySelectorAll('.k-char, .anim-in'), { clearProps: 'transform,opacity' });
         gsap.to(rule, { scaleX: 1, duration: 0.65, ease: 'expo.inOut' });
         gsap.to(items, { opacity: 1, y: 0, duration: 0.62, stagger: 0.08, ease: 'power3.out' });
       }
@@ -3094,6 +3692,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
         gsap.set(speakers, { opacity: 0, x: 18 });
         animateContainerIn(sEl);
       } else {
+        gsap.set(sEl.querySelectorAll('.k-char, .anim-in, .anim-row'), { clearProps: 'transform,opacity' });
         gsap.to(speakers, { opacity: 1, x: 0, duration: 0.58, stagger: 0.09, ease: 'power3.out' });
       }
     } else {
@@ -3128,6 +3727,10 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     if (activeTL) { activeTL.kill(); activeTL = null; }
 
     let prevSceneEl = null;
+    glState.cursorFlyTarget = null;
+    document.body.classList.remove('cursor-fly');
+    compareCols.forEach(c => c.classList.remove('is-dimmed'));
+
     if (sameSlide) {
       // Use explicitly tracked activeSceneEl and immediately clean up any other stale scenes!
       const scenes = Array.from(oldSlide.querySelectorAll(':scope > .scene'));
@@ -3271,14 +3874,23 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
   });
 
   document.getElementById('deck').addEventListener('click', (e) => {
-    if (e.target.closest('.outline-row')) return;
+    if (e.target.closest('.outline-row') || e.target.closest('.compare-col')) return;
     if (e.clientX < window.innerWidth * 0.2) prev();
     else next();
   });
 
   // Expose minimal read-only debug handle for QA verification
-  window.__DECK_V3__ = {
-    get state() { return { slide: slideIdx + 1, step: stepIdx, webglReady: glState.ready, photoOpacity: glState.photoOpacity, globeVisible: glState.globeVisible }; },
+  window.__DECK_V4__ = window.__DECK_V3__ = {
+    get state() {
+      return {
+        slide: slideIdx + 1,
+        step: stepIdx,
+        webglReady: glState.ready,
+        photoOpacity: glState.photoOpacity,
+        silkMix: glState.silkMix,
+        globeVisible: glState.globeVisible
+      };
+    },
     goTo: (sNum, st = 0, dive = false) => goTo(sNum - 1, st, { useDive: dive }),
     next,
     prev
