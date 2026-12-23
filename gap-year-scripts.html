@@ -302,6 +302,9 @@
   }
 
   /* Active Unit 4 Vocabulary */
+  .script-page {
+    counter-reset: u4vocab;
+  }
   .speech-para strong {
     font-weight: 700;
     color: #0E1320;
@@ -309,6 +312,20 @@
     border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
     padding: 0 2px;
     border-radius: 2px;
+    counter-increment: u4vocab;
+  }
+  .speech-para strong::after {
+    content: "[" counter(u4vocab) "]";
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: var(--accent);
+    vertical-align: super;
+    margin-left: 2px;
+    opacity: 0.9;
+  }
+  body.hide-vnums .speech-para strong::after {
+    display: none !important;
   }
   body.plain-vocab .speech-para strong {
     background: none;
@@ -474,6 +491,9 @@
         <button class="tb-btn active" type="button" id="btn-toggle-vocab" aria-pressed="true">
           <span>Vocab Highlight: ON</span>
         </button>
+        <button class="tb-btn active" type="button" id="btn-toggle-vnums" aria-pressed="true">
+          <span>Vocab # : ON</span>
+        </button>
         <button class="tb-btn primary" type="button" id="btn-print">
           <span>Print / Save PDF</span>
         </button>
@@ -496,7 +516,7 @@
           <div class="header-meta">
             <div><strong data-cfg="institution">Faculty of International Economic Relations</strong></div>
             <div><span data-cfg="group">Group MEO26-4</span> · <span data-cfg="term">2026</span></div>
-            <span class="meta-pill">155 words · ~1:30 · 13/20 vocab</span>
+            <span class="meta-pill">155 words · ~1:30 · 16 Unit 4 items</span>
           </div>
         </header>
 
@@ -508,7 +528,7 @@
             </div>
             <p class="speech-para">
               <span class="cue cue-break">[CLICK: Slide 1 → 2 → 3 — Intro &amp; Global Map]</span>
-              Hello, everyone. Today we present three gap-year programmes: Tokyo, Cape Town, and Barcelona. A gap year gives you real <strong>work experience</strong> and helps your <strong>career choices</strong> and <strong>career path</strong>.
+              Hello, everyone. Today we present three gap-year programmes: Tokyo, Cape Town, and Barcelona. A <strong>gap year</strong> gives you real <strong>work experience</strong> and helps your <strong>career choices</strong> and <strong>career path</strong>.
             </p>
           </section>
 
@@ -519,11 +539,11 @@
             </div>
             <p class="speech-para">
               <span class="cue cue-break">[CLICK: Slide 4, Step 0 — Enter Tokyo (Flight 01 → TYO)]</span>
-              First, Tokyo, Japan. I chose the Finance Internship with CRCC Asia because Tokyo is a top business city.
+              First, Tokyo, Japan. I chose the Finance <strong>Internship</strong> with CRCC Asia because Tokyo is a top business city.
             </p>
             <p class="speech-para">
               <span class="cue cue-break">[CLICK: Slide 4, Step 1 — Activities, Responsibilities &amp; Skills]</span>
-              In this job, I check numbers, use Excel, and write reports. I must <strong>work to strict deadlines</strong>, <strong>manage a busy workload</strong>, and <strong>take responsibility</strong>. You need patience and good computer skills.
+              In this job, I check numbers, use Excel, and write reports. I must <strong>work to strict deadlines</strong>, <strong>manage a busy workload</strong>, and <strong>take responsibility</strong>. You need patience and good <strong>computer skills</strong>.
             </p>
           </section>
 
@@ -550,20 +570,23 @@
 
       <footer class="page-footer">
         <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 1">
-          <span class="vocab-strip-label">Unit 4 (13):</span>
-          <span class="v-chip">work experience</span>
-          <span class="v-chip">career choices</span>
-          <span class="v-chip">career path</span>
-          <span class="v-chip">work to strict deadlines</span>
-          <span class="v-chip">manage a busy workload</span>
-          <span class="v-chip">take responsibility</span>
-          <span class="v-chip">gain experience</span>
-          <span class="v-chip">learn new skills</span>
-          <span class="v-chip">build good working relationships</span>
-          <span class="v-chip">broaden your horizons</span>
-          <span class="v-chip">cope with pressure</span>
-          <span class="v-chip">find your feet</span>
-          <span class="v-chip">enhance your CV</span>
+          <span class="vocab-strip-label">Unit 4 (16):</span>
+          <span class="v-chip">1. gap year</span>
+          <span class="v-chip">2. work experience</span>
+          <span class="v-chip">3. career choices</span>
+          <span class="v-chip">4. career path</span>
+          <span class="v-chip">5. internship</span>
+          <span class="v-chip">6. work to strict deadlines</span>
+          <span class="v-chip">7. manage a busy workload</span>
+          <span class="v-chip">8. take responsibility</span>
+          <span class="v-chip">9. computer skills</span>
+          <span class="v-chip">10. gain experience</span>
+          <span class="v-chip">11. learn new skills</span>
+          <span class="v-chip">12. build good working relationships</span>
+          <span class="v-chip">13. broaden your horizons</span>
+          <span class="v-chip">14. cope with pressure</span>
+          <span class="v-chip">15. find your feet</span>
+          <span class="v-chip">16. enhance your CV</span>
         </div>
         <div class="footer-row">
           <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
@@ -586,7 +609,7 @@
           <div class="header-meta">
             <div><strong data-cfg="institution">Faculty of International Economic Relations</strong></div>
             <div><span data-cfg="group">Group MEO26-4</span> · <span data-cfg="term">2026</span></div>
-            <span class="meta-pill">158 words · ~1:30 · 14/20 vocab</span>
+            <span class="meta-pill">158 words · ~1:30 · 15 Unit 4 items</span>
           </div>
         </header>
 
@@ -631,7 +654,7 @@
             </div>
             <p class="speech-para">
               <span class="cue cue-break">[CLICK: Slide 7, Step 1 — Flip Challenges → Solutions]</span>
-              To deal with this, use simple offline tables and talk with your team every week.
+              To <strong>deal with</strong> this, use simple offline tables and talk with your team every week.
             </p>
           </section>
 
@@ -650,21 +673,22 @@
 
       <footer class="page-footer">
         <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 2">
-          <span class="vocab-strip-label">Unit 4 (14):</span>
-          <span class="v-chip">take initiative</span>
-          <span class="v-chip">take ownership</span>
-          <span class="v-chip">possess strong negotiating skills</span>
-          <span class="v-chip">work experience</span>
-          <span class="v-chip">make a valuable contribution to</span>
-          <span class="v-chip">learn new skills</span>
-          <span class="v-chip">broaden your horizons</span>
-          <span class="v-chip">build good working relationships</span>
-          <span class="v-chip">cope with pressure</span>
-          <span class="v-chip">apply for a placement</span>
-          <span class="v-chip">gain experience</span>
-          <span class="v-chip">strengths and weaknesses</span>
-          <span class="v-chip">enhance your CV</span>
-          <span class="v-chip">job satisfaction</span>
+          <span class="vocab-strip-label">Unit 4 (15):</span>
+          <span class="v-chip">1. take initiative</span>
+          <span class="v-chip">2. take ownership</span>
+          <span class="v-chip">3. possess strong negotiating skills</span>
+          <span class="v-chip">4. work experience</span>
+          <span class="v-chip">5. make a valuable contribution to</span>
+          <span class="v-chip">6. learn new skills</span>
+          <span class="v-chip">7. broaden your horizons</span>
+          <span class="v-chip">8. build good working relationships</span>
+          <span class="v-chip">9. cope with pressure</span>
+          <span class="v-chip">10. deal with</span>
+          <span class="v-chip">11. apply for a placement</span>
+          <span class="v-chip">12. gain experience</span>
+          <span class="v-chip">13. strengths and weaknesses</span>
+          <span class="v-chip">14. enhance your CV</span>
+          <span class="v-chip">15. job satisfaction</span>
         </div>
         <div class="footer-row">
           <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
@@ -687,7 +711,7 @@
           <div class="header-meta">
             <div><strong data-cfg="institution">Faculty of International Economic Relations</strong></div>
             <div><span data-cfg="group">Group MEO26-4</span> · <span data-cfg="term">2026</span></div>
-            <span class="meta-pill">165 words · ~1:35 · 17/20 vocab</span>
+            <span class="meta-pill">165 words · ~1:35 · 17 Unit 4 items</span>
           </div>
         </header>
 
@@ -742,23 +766,23 @@
       <footer class="page-footer">
         <div class="vocab-strip" aria-label="Unit 4 vocabulary used by Speaker 3">
           <span class="vocab-strip-label">Unit 4 (17):</span>
-          <span class="v-chip">take initiative</span>
-          <span class="v-chip">take ownership</span>
-          <span class="v-chip">work to strict deadlines</span>
-          <span class="v-chip">manage a busy workload</span>
-          <span class="v-chip">gain experience</span>
-          <span class="v-chip">learn new skills</span>
-          <span class="v-chip">build good working relationships</span>
-          <span class="v-chip">broaden your horizons</span>
-          <span class="v-chip">find your feet</span>
-          <span class="v-chip">cope with pressure</span>
-          <span class="v-chip">make a valuable contribution to</span>
-          <span class="v-chip">enhance your CV</span>
-          <span class="v-chip">career path</span>
-          <span class="v-chip">apply for a placement</span>
-          <span class="v-chip">career choices</span>
-          <span class="v-chip">strengths and weaknesses</span>
-          <span class="v-chip">job satisfaction</span>
+          <span class="v-chip">1. take initiative</span>
+          <span class="v-chip">2. take ownership</span>
+          <span class="v-chip">3. work to strict deadlines</span>
+          <span class="v-chip">4. manage a busy workload</span>
+          <span class="v-chip">5. gain experience</span>
+          <span class="v-chip">6. learn new skills</span>
+          <span class="v-chip">7. build good working relationships</span>
+          <span class="v-chip">8. broaden your horizons</span>
+          <span class="v-chip">9. find your feet</span>
+          <span class="v-chip">10. cope with pressure</span>
+          <span class="v-chip">11. make a valuable contribution to</span>
+          <span class="v-chip">12. enhance your CV</span>
+          <span class="v-chip">13. career path</span>
+          <span class="v-chip">14. apply for a placement</span>
+          <span class="v-chip">15. career choices</span>
+          <span class="v-chip">16. strengths and weaknesses</span>
+          <span class="v-chip">17. job satisfaction</span>
         </div>
         <div class="footer-row">
           <span><strong>Unit 4 · Careers</strong> — <em>The Business 2.0</em>, p. 59</span>
@@ -821,6 +845,16 @@
       btnVocab.classList.toggle('active', on);
       btnVocab.setAttribute('aria-pressed', String(on));
       btnVocab.querySelector('span').textContent = on ? 'Vocab Highlight: ON' : 'Vocab Highlight: OFF';
+    });
+
+    // Toggle superscript [1], [2]... numbering on Unit 4 vocabulary
+    const btnVnums = document.getElementById('btn-toggle-vnums');
+    btnVnums.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('hide-vnums');
+      const on = !hidden;
+      btnVnums.classList.toggle('active', on);
+      btnVnums.setAttribute('aria-pressed', String(on));
+      btnVnums.querySelector('span').textContent = on ? 'Vocab # : ON' : 'Vocab # : OFF';
     });
 
     // Print / Save PDF
