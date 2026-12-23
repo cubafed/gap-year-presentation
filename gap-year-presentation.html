@@ -731,21 +731,49 @@
   }
 
   /* ── WHISPER-QUIET CHROME ── */
-  #counter {
+  #corner-chrome {
     position: fixed;
     right: clamp(20px, 3vw, 44px);
     bottom: clamp(12px, 2vh, 24px);
-    z-index: 40;
+    z-index: 42;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #counter {
     font-family: var(--f-mono);
     font-size: 11px;
     letter-spacing: 0.14em;
     color: #F5F2EB;
     background: rgba(11, 11, 13, 0.56);
-    padding: 4px 9px;
+    padding: 5px 9px;
+    line-height: 1;
     opacity: 0.88;
     pointer-events: none;
     transition: opacity 0.3s ease;
   }
+  #fs-btn {
+    appearance: none;
+    border: none;
+    background: rgba(11, 11, 13, 0.56);
+    color: #F5F2EB;
+    padding: 4px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.78;
+    transition: opacity 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  }
+  #fs-btn:hover {
+    opacity: 1;
+    background: rgba(11, 11, 13, 0.86);
+  }
+  #fs-btn:active { transform: scale(0.94); }
+  #fs-btn svg { width: 13px; height: 13px; display: block; }
+  #fs-btn .ico-exit { display: none; }
+  #fs-btn.is-fs .ico-enter { display: none; }
+  #fs-btn.is-fs .ico-exit { display: block; }
   #step-ticks {
     position: fixed;
     left: clamp(20px, 3vw, 44px);
@@ -1654,7 +1682,17 @@
 
 <!-- Whisper-quiet chrome -->
 <div id="step-ticks" aria-hidden="true"></div>
-<div id="counter" aria-hidden="true">01 / 11</div>
+<div id="corner-chrome">
+  <div id="counter" aria-hidden="true">01 / 11</div>
+  <button id="fs-btn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+    <svg class="ico-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+      <path d="M2.5 6V2.5H6M10 2.5H13.5V6M13.5 10V13.5H10M6 13.5H2.5V10" />
+    </svg>
+    <svg class="ico-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">
+      <path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10H13.5M2.5 10H6V13.5" />
+    </svg>
+  </button>
+</div>
 <div id="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
 
 <!-- Hidden Exam Timer (Press T) -->
@@ -3842,6 +3880,38 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     timerRunning ? pauseTimer() : startTimer();
   });
 
+  // ── Fullscreen Toggle (Button + F hotkey + Safari fallback) ──
+  const fsBtn = document.getElementById('fs-btn');
+  function isFullscreenNow() {
+    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function toggleFullscreen() {
+    if (!isFullscreenNow()) {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) Promise.resolve(req.call(el)).catch(() => {});
+    } else {
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) Promise.resolve(ex.call(document)).catch(() => {});
+    }
+  }
+  function syncFullscreenUI() {
+    const on = isFullscreenNow();
+    if (fsBtn) {
+      fsBtn.classList.toggle('is-fs', on);
+      fsBtn.title = on ? 'Exit Fullscreen (F / Esc)' : 'Fullscreen (F)';
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+  if (fsBtn) {
+    fsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFullscreen();
+    });
+  }
+  document.addEventListener('fullscreenchange', syncFullscreenUI);
+  document.addEventListener('webkitfullscreenchange', syncFullscreenUI);
+
   // ── 10. Keyboard & Pointer Navigation ──
   document.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -3858,8 +3928,7 @@ const IMAGES = {"hero": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQABLAEsAAD/4QCA
     else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
     else if (k === 'f' || k === 'F') {
       e.preventDefault();
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
+      toggleFullscreen();
     }
     else if (k === 'T' && e.shiftKey) { e.preventDefault(); resetTimer(); }
     else if (k === 't' || k === 'T') {
